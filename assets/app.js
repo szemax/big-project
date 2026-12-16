@@ -262,10 +262,10 @@ async function renderIdeas(){
   },{})).sort((a,b)=>b[1].n-a[1].n || b[1].last.localeCompare(a[1].last));
   const max = dirs[0]?.[1].n || 1;
   el.innerHTML = `<h1>创业灵感库</h1><p class="sub">已存 ${d.count} 条 · 每天 20:30 归档热点灵感，每周一主动挖掘（Muse 版）</p>
-    <div class="headline-card"><h3 style="margin:0 0 8px">方向热度榜</h3>
-      ${dirs.map(([dir,x])=>`<button class="heat-row" data-dir="${esc(dir)}">
-        <span>${esc(dir)}</span><span class="heat-bar"><span style="width:${x.n/max*100}%"></span></span>
-        <span class="muted small num">${x.n} 次 · ${esc(x.last.slice(5))}</span></button>`).join("")}
+    <div class="headline-card heat-card"><div class="row"><h3 style="margin:0">方向热度榜</h3><span class="muted small">点方向筛选，再点取消</span></div>
+      <div class="heat-chips">${dirs.map(([dir,x])=>`<button class="heat-chip" data-dir="${esc(dir)}" title="最近 ${esc(x.last)}">
+        <span>${esc(dir)}</span><span class="heat-count num">${x.n}</span>
+        <span class="heat-mini"><span style="width:${x.n/max*100}%"></span></span></button>`).join("")}</div>
     </div>
     ${filterBar("ideas", [["all","全部方向"], ...dirs.map(([dir])=>[dir,dir])])}
     <div class="grid grid-2" id="ideaList"></div>`;
@@ -291,8 +291,14 @@ async function renderIdeas(){
     }).join("") : `<div class="empty">没有符合条件的灵感，换个方向试试。</div>`;
   };
   const rerun = bindFilter("ideas", draw);
-  el.querySelectorAll(".heat-row").forEach(r => r.addEventListener("click", () => {
-    const b = document.querySelector(`[data-tabs="ideas"] button[data-cat="${CSS.escape(r.dataset.dir)}"]`);
+  const chips = el.querySelectorAll(".heat-chip");
+  const syncChips = cat => chips.forEach(c => c.classList.toggle("on", c.dataset.dir === cat));
+  document.querySelector('[data-tabs="ideas"]').addEventListener("click", e => {
+    const b = e.target.closest("button"); if (b) syncChips(b.dataset.cat);
+  });
+  chips.forEach(r => r.addEventListener("click", () => {
+    const target = r.classList.contains("on") ? "all" : r.dataset.dir;
+    const b = document.querySelector(`[data-tabs="ideas"] button[data-cat="${CSS.escape(target)}"]`);
     b && b.click();
   }));
   $("#ideaList").addEventListener("click", e => {

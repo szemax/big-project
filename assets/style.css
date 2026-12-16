@@ -87,12 +87,20 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .kv b{font-weight:500;color:var(--muted-foreground);margin-right:6px}
 .empty{border:1px dashed var(--border);border-radius:var(--radius);padding:40px 20px;
   text-align:center;color:var(--muted-foreground);background:#fff}
-.heat-row{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:12px;
-  padding:7px 0;border-bottom:1px solid #f4f4f5;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;
-  width:100%;text-align:left;font:inherit;color:inherit}
-.heat-row:last-child{border-bottom:0}
-.heat-bar{height:10px;background:var(--muted);border-radius:999px;overflow:hidden}
-.heat-bar span{display:block;height:100%;background:#3f3f46;border-radius:999px}
+.heat-card{padding:14px 16px}
+.heat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.heat-chip{position:relative;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 10px;
+  border:1px solid var(--border);border-radius:999px;background:#fff;cursor:pointer;
+  font:inherit;font-size:14px;color:inherit;line-height:1.2;overflow:hidden}
+.heat-chip:hover{background:var(--muted)}
+.heat-chip.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.heat-count{font-size:12px;font-weight:600;background:var(--muted);border-radius:999px;padding:1px 7px}
+.heat-chip.on .heat-count{background:rgba(255,255,255,.22)}
+.heat-mini{position:absolute;left:12px;right:12px;bottom:4px;height:3px;
+  background:var(--muted);border-radius:999px;overflow:hidden}
+.heat-mini span{display:block;height:100%;background:#a1a1aa;border-radius:999px}
+.heat-chip.on .heat-mini{background:rgba(255,255,255,.25)}
+.heat-chip.on .heat-mini span{background:#fff}
 .footer{border-top:1px solid var(--border);padding:20px;color:var(--muted-foreground);font-size:13.5px}
 .footer p{margin:4px 0}
 .module-card{text-decoration:none;color:inherit}
