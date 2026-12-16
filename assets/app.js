@@ -1,0 +1,314 @@
+/* 一个大项目 · 静态快照版前端（无依赖，数据来自 data/*.json） */
+"use strict";
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d=2) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString("zh-CN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign = n => (n > 0 ? "+" : "") + fmt(n) + "%";
+const stars = r => `<span class="stars" aria-label="${r||0}星">${"★".repeat(r||0)}<span class="off">${"★".repeat(5-(r||0))}</span></span>`;
+
+/* 本地状态：收藏 / 已领 / 已试 / 灵感状态 */
+const LS_KEY = "big-project-state-v1";
+let state = {fav:{}, claimed:{}, tried:{}, ideaStatus:{}};
+try { state = {...state, ...JSON.parse(localStorage.getItem(LS_KEY) || "{}")}; } catch(e) {}
+const save = () => localStorage.setItem(LS_KEY, JSON.stringify(state));
+const toggle = (bucket, key) => { state[bucket][key] = !state[bucket][key]; if (!state[bucket][key]) delete state[bucket][key]; save(); };
+
+const MODULES = [
+  {id:"home", label:"首页"},
+  {id:"tech", label:"技术分析"},
+  {id:"hotspots", label:"市场热点"},
+  {id:"benefits", label:"全球羊毛"},
+  {id:"tools", label:"AI工具雷达"},
+  {id:"ideas", label:"创业灵感库"},
+];
+const DATA = {};
+async function load(name){
+  if (DATA[name]) return DATA[name];
+  const r = await fetch(`data/${name}.json`);
+  if (!r.ok) throw new Error(name + " 数据加载失败");
+  return DATA[name] = await r.json();
+}
+
+/* ---------- 路由 ---------- */
+function route(){
+  const id = (location.hash.replace("#","") || "home");
+  const cur = MODULES.some(m => m.id === id) ? id : "home";
+  MODULES.forEach(m => { const v = $("#view-"+m.id); if (v) v.hidden = m.id !== cur; });
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.id === cur));
+  RENDER[cur] && RENDER[cur]();
+  window.scrollTo({top:0});
+}
+$("#nav").innerHTML = MODULES.map(m => `<a href="#${m.id}" data-id="${m.id}">${m.label}</a>`).join("");
+window.addEventListener("hashchange", route);
+
+/* ---------- 首页 ---------- */
+async function renderHome(){
+  const el = $("#view-home");
+  el.innerHTML = `<h1>一个大项目</h1><p class="sub">所有每日任务的统一入口。静态快照版，数据日期见各模块。</p>
+    <div class="grid">${"<div class='skeleton'></div>".repeat(5)}</div>`;
+  const [tech, hot, ben, tools, ideas] = await Promise.all(
+    ["tech","hotspots","benefits","ai-tools","ideas"].map(n => load(n).catch(()=>null)));
+  const topDir = ideas ? Object.entries(ideas.items.reduce((a,i)=>(a[i.direction]=(a[i.direction]||0)+1,a),{}))
+    .sort((a,b)=>b[1]-a[1])[0] : null;
+  const cards = [
+    ["tech","技术分析", tech ? `${tech.tradeDate} · ${tech.headline}` : "数据缺失",
+     tech ? `最强 ${tech.strongestName}（${tech.strongestSignal}）· 最弱 ${tech.weakestName}（${tech.weakestSignal}）` : ""],
+    ["hotspots","市场热点", hot ? `${hot.reportDate} · ${hot.summary}` : "数据缺失",
+     hot ? `${hot.hotspots.length} 个热点 · ${hot.ideas.length} 条当日灵感` : ""],
+    ["benefits","全球羊毛", ben ? `共 ${ben.count} 条（AI羊毛 ${ben.items.filter(i=>i.category==="ai").length} · 购物大促 ${ben.items.filter(i=>i.category!=="ai").length}）` : "数据缺失",
+     "免费层、免费额度与返现活动"],
+    ["tools","AI工具雷达", tools ? `收录 ${tools.count} 个 · 值得试 ${tools.items.filter(i=>i.verdict==="值得试").length} 个` : "数据缺失",
+     "新发布的 AI 工具与模型"],
+    ["ideas","创业灵感库", ideas ? `已存 ${ideas.count} 条灵感` : "数据缺失",
+     topDir ? `最热方向：${topDir[0]}（出现 ${topDir[1]} 次）` : ""],
+  ];
+  el.innerHTML = `<h1>一个大项目</h1><p class="sub">所有每日任务的统一入口。静态快照版，数据日期见各模块。</p>
+    <div class="grid">${cards.map(([id,t,s,d]) => `
+      <a class="card module-card" href="#${id}"><h3>${t}</h3>
+      <p class="status">${esc(s)}</p><p class="muted">${esc(d)}</p></a>`).join("")}
+      <div class="card"><h3 class="muted">＋ 新模块</h3><p class="muted">以后新任务加在这里。</p></div>
+    </div>`;
+  $("#snapshotNote").textContent = "快照 2026-12-16";
+}
+
+/* ---------- 技术分析 ---------- */
+const SIGNAL_BADGE = {"买入":"red","偏多":"red","中性":"secondary","偏空":"green","卖出":"green"};
+function meter(label, val, hotAt=70, coldAt=30){
+  const v = Math.max(0, Math.min(100, val ?? 0));
+  const cls = v >= hotAt ? "hot" : v <= coldAt ? "cold" : "";
+  return `<div class="meter"><div class="meter-label"><span>${label}</span><span class="num">${fmt(val)}</span></div>
+    <div class="meter-track"><div class="meter-fill ${cls}" style="width:${v}%"></div><div class="meter-mid"></div></div></div>`;
+}
+function sparkline(points){
+  if (!points || points.length < 2) return "";
+  const w=300,h=44,min=Math.min(...points),max=Math.max(...points),rg=(max-min)||1;
+  const pts = points.map((p,i)=>`${(i/(points.length-1)*w).toFixed(1)},${(h-3-(p-min)/rg*(h-6)).toFixed(1)}`).join(" ");
+  const up = points[points.length-1] >= points[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="${pts}" fill="none" stroke="${up?"#dc2626":"#16a34a"}" stroke-width="1.8"/></svg>
+    <div class="row muted small"><span>近30日低 <span class="num">${fmt(min)}</span></span><span class="spacer"></span>
+    <span>高 <span class="num">${fmt(max)}</span></span></div>`;
+}
+async function renderTech(){
+  const el = $("#view-tech"); const d = await load("tech");
+  const c = d.counts, total = Object.values(c).reduce((a,b)=>a+b,0) || 1;
+  const seg = (n,color)=> n?`<span style="width:${n/total*100}%;background:${color}"></span>`:"";
+  el.innerHTML = `<h1>技术分析</h1><p class="sub">${d.tradeDate} 收盘 · 数据来源：${esc(d.sourceLabel)} · 量比 / MACD(12,26,9) / KDJ(9,3,3) / RSI(14)</p>
+    <div class="headline-card"><p class="headline">${esc(d.headline)}</p>
+      <div class="dist">${seg(c.buy+c.bull,"#dc2626")}${seg(c.neutral,"#d4d4d8")}${seg(c.bear+c.sell,"#16a34a")}</div>
+      <div class="row muted small"><span>偏多/买入 ${c.buy+c.bull}</span><span>中性 ${c.neutral}</span><span>偏空/卖出 ${c.bear+c.sell}</span>
+      <span class="spacer"></span><span>最强 ${esc(d.strongestName)} · 最弱 ${esc(d.weakestName)}</span></div></div>
+    <div class="grid grid-2">${d.indices.map(i => `
+      <article class="card">
+        <div class="row"><h3>${esc(i.name)}</h3><span class="muted small num">${esc(i.code)}</span>
+          <span class="spacer"></span><span class="badge ${SIGNAL_BADGE[i.signal]||"secondary"}">${esc(i.signal)}</span></div>
+        <div class="row"><span class="big-num num">${fmt(i.close)}</span>
+          <span class="num ${i.changePct>0?"up":i.changePct<0?"down":"muted"}">${i.changePct>0?"▲":i.changePct<0?"▼":"—"} ${sign(i.changePct)}</span>
+          <span class="muted small">量比 <span class="num">${fmt(i.volumeRatio)}</span> ${esc(i.volumeLabel)}</span></div>
+        ${sparkline(i.spark)}
+        <p>${esc(i.reason)}</p>
+        ${meter("RSI(14)", i.rsi)}${meter("KDJ · K", i.kdjK, 80, 20)}
+        <div class="row small muted">
+          <span class="badge secondary">MACD ${esc(i.macdState)} · ${esc(i.macdHistTrend)}</span>
+          <span class="num">DIF ${fmt(i.macdDif)} / DEA ${fmt(i.macdDea)}</span>
+          <span class="num">K ${fmt(i.kdjK)} D ${fmt(i.kdjD)} J ${fmt(i.kdjJ)} ${esc(i.kdjState)}</span>
+        </div>
+      </article>`).join("")}</div>
+    <p class="muted small" style="margin-top:16px">更新机制：Muse 版每个交易日 15:30 自动更新；仓库版可用 scripts/tech_analysis.py 重新生成 data/tech.json。技术指标是概率工具，信号仅供参考，不构成投资建议。</p>`;
+}
+
+/* ---------- 市场热点 ---------- */
+const TAG_BADGE = {"产业趋势":"dark","政策驱动":"amber","交易热点":"red","资金动向":"secondary","海外映射":"secondary"};
+async function renderHotspots(){
+  const el = $("#view-hotspots"); const d = await load("hotspots");
+  el.innerHTML = `<h1>市场热点</h1><p class="sub">${d.reportDate} · 每天 20:00 更新（Muse 版）</p>
+    <div class="headline-card"><p class="headline">${esc(d.summary)}</p></div>
+    <h2>今日热点</h2><div class="grid grid-2">${d.hotspots.map(h => `
+      <article class="card"><div class="row"><h3>${esc(h.title)}</h3><span class="spacer"></span>
+        <span class="badge ${TAG_BADGE[h.tag]||"secondary"}">${esc(h.tag)}</span></div>
+        ${h.lines.map(l=>`<p>${esc(l)}</p>`).join("")}</article>`).join("")}</div>
+    <h2>当日创业灵感</h2><div class="grid grid-2">${d.ideas.map(ideaCard).join("")}</div>
+    ${d.sources?.length?`<h2>来源</h2><p class="muted small">${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ")}</p>`:""}`;
+}
+function ideaCard(i){
+  return `<article class="card"><h3>${esc(i.name)}</h3>
+    <p class="kv"><b>切入点</b>${esc(i.entry)}</p>
+    <p class="kv"><b>谁会买</b>${esc(i.audience)}</p>
+    <p class="kv"><b>为什么是现在</b>${esc(i.whyNow)}</p>
+    <p class="kv"><b>先怎么验证</b>${esc(i.validate)}</p>
+    <p class="kv"><b>主要风险</b>${esc(i.risk)}</p></article>`;
+}
+
+/* ---------- 通用筛选列表（羊毛 / 雷达） ---------- */
+function filterBar(id, cats){
+  return `<div class="toolbar">
+    <div class="tabs" data-tabs="${id}">${cats.map((c,i)=>`<button data-cat="${esc(c[0])}" class="${i===0?"active":""}">${esc(c[1])}</button>`).join("")}</div>
+    <input class="input" type="search" data-search="${id}" placeholder="搜索…" aria-label="搜索">
+    <span class="muted small" data-count="${id}"></span></div>`;
+}
+function bindFilter(id, apply){
+  const tabs = document.querySelector(`[data-tabs="${id}"]`);
+  const search = document.querySelector(`[data-search="${id}"]`);
+  let cat = tabs.querySelector("button").dataset.cat, q = "";
+  tabs.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active", x===b));
+    cat = b.dataset.cat; apply(cat, q);
+  });
+  search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); apply(cat, q); });
+  return () => apply(cat, q);
+}
+const match = (q, ...fields) => !q || fields.join(" ").toLowerCase().includes(q);
+
+/* ---------- 全球羊毛 ---------- */
+async function renderBenefits(){
+  const el = $("#view-benefits"); const d = await load("benefits");
+  const ai = d.items.filter(i=>i.category==="ai").length;
+  el.innerHTML = `<h1>全球羊毛</h1><p class="sub">共 ${d.count} 条 · 核实于 ${esc(d.generatedAt)} · Muse 版每 6 小时刷新</p>
+    ${filterBar("ben", [["all",`全部 ${d.count}`],["ai",`AI羊毛 ${ai}`],["shopping",`购物大促 ${d.count-ai}`],["mine","我的"]])}
+    <div class="toolbar" id="benChips">
+      <button class="chip" data-f="noCard">免绑卡</button>
+      <button class="chip" data-f="direct">我能直接领</button>
+      <button class="chip" data-f="soon">7天内截止</button>
+    </div><div class="grid grid-2" id="benList"></div>`;
+  const flags = {noCard:false, direct:false, soon:false};
+  const soon = i => i.deadline && (new Date(i.deadline) - new Date(d.generatedAt)) <= 7*864e5
+                     && (new Date(i.deadline) - new Date(d.generatedAt)) >= 0;
+  const draw = (cat, q) => {
+    const list = d.items.filter(i =>
+      (cat==="all" || (cat==="mine" ? (state.fav[i.key]||state.claimed[i.key]) : i.category===cat)) &&
+      (!flags.noCard || i.noCard==="yes") && (!flags.direct || i.directClaim) && (!flags.soon || soon(i)) &&
+      match(q, i.platform, i.title, i.quota, i.type, (i.tags||[]).join(" ")));
+    document.querySelector('[data-count="ben"]').textContent = `${list.length} 条`;
+    $("#benList").innerHTML = list.length ? list.map(i => `
+      <article class="card">
+        <div class="row"><span class="badge secondary">${esc(i.platform)}</span><h3>${esc(i.title)}</h3>
+          <span class="spacer"></span>${stars(i.rating)}</div>
+        <p><strong>${esc(i.quota)}</strong></p>
+        <p class="muted">谁能领：${esc(i.eligibility)}</p>
+        <div class="row">${(i.tags||[]).map(t=>`<span class="badge">${esc(t)}</span>`).join("")}
+          <span class="badge secondary">核实于 ${esc(i.verifiedAt||"")}</span></div>
+        <p class="muted small">${i.deadline ? "截止 "+esc(i.deadline) : "长期活动，未公布截止日期"}</p>
+        ${i.detail?`<p class="muted small">${esc(i.detail)}</p>`:""}
+        <div class="row" style="margin-top:auto">
+          <a class="btn primary" href="${esc(i.claimUrl)}" target="_blank" rel="noopener">去领取 ↗</a>
+          <span class="muted small">${i.isOfficial?"官方来源":"第三方来源"}</span><span class="spacer"></span>
+          <button class="btn ${state.fav[i.key]?"on":""}" data-act="fav" data-key="${esc(i.key)}">${state.fav[i.key]?"★ 已收藏":"☆ 收藏"}</button>
+          <button class="btn ${state.claimed[i.key]?"on":""}" data-act="claimed" data-key="${esc(i.key)}">${state.claimed[i.key]?"✓ 已领":"已领"}</button>
+        </div></article>`).join("")
+      : `<div class="empty">没有符合条件的条目，换个筛选试试。</div>`;
+  };
+  const rerun = bindFilter("ben", draw);
+  $("#benChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    flags[b.dataset.f] = !flags[b.dataset.f]; b.classList.toggle("on", flags[b.dataset.f]); rerun();
+  });
+  $("#benList").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    toggle(b.dataset.act, b.dataset.key); rerun();
+  });
+  draw("all", "");
+}
+
+/* ---------- AI工具雷达 ---------- */
+const VERDICT_BADGE = {"值得试":"green","观望":"amber","跳过":"secondary"};
+async function renderTools(){
+  const el = $("#view-tools"); const d = await load("ai-tools");
+  const cats = [...new Set(d.items.map(i=>i.category))];
+  el.innerHTML = `<h1>AI工具雷达</h1><p class="sub">收录 ${d.count} 个 · 值得试 ${d.items.filter(i=>i.verdict==="值得试").length} 个 · Muse 版每天 09:00 扫描</p>
+    ${filterBar("tools", [["all","全部"], ...cats.map(c=>[c,c]), ["mine","我的"]])}
+    <div class="toolbar"><button class="chip" id="toolFree">只看有免费额度</button></div>
+    <div class="grid grid-2" id="toolList"></div>`;
+  let freeOnly = false;
+  const draw = (cat, q) => {
+    const list = d.items.filter(i =>
+      (cat==="all" || (cat==="mine" ? (state.fav[i.key]||state.tried[i.key]) : i.category===cat)) &&
+      (!freeOnly || i.hasFree) &&
+      match(q, i.name, i.vendor, i.summary, i.highlight, i.category));
+    document.querySelector('[data-count="tools"]').textContent = `${list.length} 个`;
+    $("#toolList").innerHTML = list.length ? list.map(i => `
+      <article class="card">
+        <div class="row"><h3>${esc(i.name)}</h3>${i.vendor?`<span class="muted small">${esc(i.vendor)}</span>`:""}
+          <span class="spacer"></span>${stars(i.rating)}</div>
+        <p>${esc(i.summary)}</p><p class="muted">${esc(i.highlight)}</p>
+        <div class="row"><span class="badge ${VERDICT_BADGE[i.verdict]||"secondary"}">${esc(i.verdict)}</span>
+          <span class="badge secondary">${esc(i.category)}</span>
+          ${i.hasFree?'<span class="badge green">有免费额度</span>':""}
+          <span class="muted small">${esc(i.pricing||"")}${i.releasedAt?" · 发布 "+esc(i.releasedAt):""}</span></div>
+        ${i.detail?`<p class="muted small">${esc(i.detail)}</p>`:""}
+        <div class="row" style="margin-top:auto">
+          <a class="btn primary" href="${esc(i.officialUrl||i.sourceUrl)}" target="_blank" rel="noopener">去看看 ↗</a>
+          <span class="muted small">${i.isOfficial?"官方链接":"第三方来源"}</span><span class="spacer"></span>
+          <button class="btn ${state.fav[i.key]?"on":""}" data-act="fav" data-key="${esc(i.key)}">${state.fav[i.key]?"★ 已收藏":"☆ 收藏"}</button>
+          <button class="btn ${state.tried[i.key]?"on":""}" data-act="tried" data-key="${esc(i.key)}">${state.tried[i.key]?"✓ 已试":"已试"}</button>
+        </div></article>`).join("")
+      : `<div class="empty">没有符合条件的工具，换个筛选试试。</div>`;
+  };
+  const rerun = bindFilter("tools", draw);
+  $("#toolFree").addEventListener("click", e => { freeOnly = !freeOnly; e.target.classList.toggle("on", freeOnly); rerun(); });
+  $("#toolList").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    toggle(b.dataset.act, b.dataset.key); rerun();
+  });
+  draw("all", "");
+}
+
+/* ---------- 创业灵感库 ---------- */
+async function renderIdeas(){
+  const el = $("#view-ideas"); const d = await load("ideas");
+  const dirs = Object.entries(d.items.reduce((a,i)=>{
+    const x = a[i.direction] ||= {n:0,last:""}; x.n++;
+    if (i.sourceDate > x.last) x.last = i.sourceDate; return a;
+  },{})).sort((a,b)=>b[1].n-a[1].n || b[1].last.localeCompare(a[1].last));
+  const max = dirs[0]?.[1].n || 1;
+  el.innerHTML = `<h1>创业灵感库</h1><p class="sub">已存 ${d.count} 条 · 每天 20:30 归档热点灵感，每周一主动挖掘（Muse 版）</p>
+    <div class="headline-card"><h3 style="margin:0 0 8px">方向热度榜</h3>
+      ${dirs.map(([dir,x])=>`<button class="heat-row" data-dir="${esc(dir)}">
+        <span>${esc(dir)}</span><span class="heat-bar"><span style="width:${x.n/max*100}%"></span></span>
+        <span class="muted small num">${x.n} 次 · ${esc(x.last.slice(5))}</span></button>`).join("")}
+    </div>
+    ${filterBar("ideas", [["all","全部方向"], ...dirs.map(([dir])=>[dir,dir])])}
+    <div class="grid grid-2" id="ideaList"></div>`;
+  const draw = (cat, q) => {
+    const list = d.items.filter(i => (cat==="all" || i.direction===cat) &&
+      match(q, i.name, i.entry, i.audience, i.direction));
+    document.querySelector('[data-count="ideas"]').textContent = `${list.length} 条`;
+    $("#ideaList").innerHTML = list.length ? list.map(i => {
+      const st = state.ideaStatus[i.key] || "";
+      return `<article class="card">
+        <div class="row"><h3>${esc(i.name)}</h3><span class="spacer"></span>
+          <span class="badge secondary">${esc(i.direction)}</span></div>
+        <p class="kv"><b>切入点</b>${esc(i.entry)}</p>
+        <p class="kv"><b>谁会买</b>${esc(i.audience)}</p>
+        <p class="kv"><b>为什么是现在</b>${esc(i.whyNow)}</p>
+        <p class="kv"><b>先怎么验证</b>${esc(i.validate)}</p>
+        <p class="kv"><b>主要风险</b>${esc(i.risk)}</p>
+        <div class="row" style="margin-top:auto">
+          <span class="muted small">${esc(i.sourceDate)} · ${esc(i.source)}</span><span class="spacer"></span>
+          <button class="btn ${state.fav[i.key]?"on":""}" data-act="fav" data-key="${esc(i.key)}">${state.fav[i.key]?"★":"☆"}</button>
+          ${["观察中","验证中","已放弃"].map(s=>`<button class="chip ${st===s?"on":""}" data-status="${s}" data-key="${esc(i.key)}">${s}</button>`).join("")}
+        </div></article>`;
+    }).join("") : `<div class="empty">没有符合条件的灵感，换个方向试试。</div>`;
+  };
+  const rerun = bindFilter("ideas", draw);
+  el.querySelectorAll(".heat-row").forEach(r => r.addEventListener("click", () => {
+    const b = document.querySelector(`[data-tabs="ideas"] button[data-cat="${CSS.escape(r.dataset.dir)}"]`);
+    b && b.click();
+  }));
+  $("#ideaList").addEventListener("click", e => {
+    const fav = e.target.closest("[data-act='fav']");
+    const st = e.target.closest("[data-status]");
+    if (fav) { toggle("fav", fav.dataset.key); rerun(); }
+    if (st) {
+      const k = st.dataset.key;
+      state.ideaStatus[k] = state.ideaStatus[k] === st.dataset.status ? "" : st.dataset.status;
+      if (!state.ideaStatus[k]) delete state.ideaStatus[k];
+      save(); rerun();
+    }
+  });
+  draw("all", "");
+}
+
+const RENDER = {home:renderHome, tech:renderTech, hotspots:renderHotspots,
+                benefits:renderBenefits, tools:renderTools, ideas:renderIdeas};
+route();
