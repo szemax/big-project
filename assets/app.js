@@ -35,20 +35,68 @@ async function load(name){
 }
 
 /* ---------- 路由 ---------- */
+function closeNav(except){
+  document.querySelectorAll("#nav .nav-group.open").forEach(g => {
+    if (g === except) return;
+    g.classList.remove("open");
+    g.querySelector(".nav-group-btn").setAttribute("aria-expanded", "false");
+  });
+}
 function route(){
   const id = (location.hash.replace("#","") || "home");
   const cur = MODULES.some(m => m.id === id) ? id : "home";
   MODULES.forEach(m => { const v = $("#view-"+m.id); if (v) v.hidden = m.id !== cur; });
-  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.id === cur));
+  document.querySelectorAll("#nav a").forEach(a => {
+    const on = a.dataset.id === cur;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  /* 一级组高亮 + 组名旁显示当前模块小字 */
+  document.querySelectorAll("#nav [data-group]").forEach(el => {
+    const g = GROUPS.find(x => x.id === el.dataset.group);
+    const m = g.modules.find(x => x.id === cur);
+    el.classList.toggle("active", !!m);
+    const tag = el.querySelector(".nav-current");
+    tag.textContent = m ? `· ${m.label}` : "";
+    tag.hidden = !m;
+  });
+  closeNav();
   RENDER[cur] && RENDER[cur]();
   window.scrollTo({top:0});
 }
-$("#nav").innerHTML = `<a href="#home" data-id="home">首页</a>` + GROUPS.map(g =>
-  `<span class="nav-sep" aria-hidden="true"></span><span class="nav-group-label">${g.label}</span>` +
-  g.modules.map((m,i) =>
-    (g.chain && i ? `<span class="nav-arrow" aria-hidden="true">→</span>` : "") +
-    `<a href="#${m.id}" data-id="${m.id}">${m.label}</a>`).join("")
-).join("");
+/* 一级导航：首页｜金融量化▾｜创业链路▾｜福利羊毛（单模块直达），子导航默认收起 */
+$("#nav").innerHTML = `<a class="nav-item" href="#home" data-id="home">首页</a>` + GROUPS.map(g => {
+  if (g.modules.length === 1) {
+    const m = g.modules[0];
+    return `<a class="nav-item" href="#${m.id}" data-id="${m.id}" data-group="${g.id}">` +
+      `<span>${g.label}</span><span class="nav-current" hidden></span></a>`;
+  }
+  return `<span class="nav-group" data-group="${g.id}">
+    <button type="button" class="nav-item nav-group-btn" aria-haspopup="true" aria-expanded="false">
+      <span>${g.label}</span><span class="nav-current" hidden></span>` +
+      `<span class="nav-chevron" aria-hidden="true">▾</span></button>
+    <span class="nav-submenu" role="menu">${g.modules.map((m,i) =>
+      (g.chain && i ? `<span class="nav-arrow" aria-hidden="true">→</span>` : "") +
+      `<a href="#${m.id}" data-id="${m.id}" role="menuitem">${m.label}</a>`).join("")}</span>
+  </span>`;
+}).join("");
+$("#nav").addEventListener("click", e => {
+  const btn = e.target.closest(".nav-group-btn");
+  if (btn) {
+    const g = btn.closest(".nav-group"), willOpen = !g.classList.contains("open");
+    closeNav(g);
+    g.classList.toggle("open", willOpen);
+    btn.setAttribute("aria-expanded", String(willOpen));
+    return;
+  }
+  if (e.target.closest("a")) closeNav();
+});
+document.addEventListener("click", e => { if (!e.target.closest("#nav")) closeNav(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const open = $("#nav .nav-group.open");
+  if (open) { closeNav(); open.querySelector(".nav-group-btn").focus(); }
+});
 window.addEventListener("hashchange", route);
 
 /* ---------- 首页 ---------- */
