@@ -72,11 +72,12 @@ async function renderHome(){
 }
 
 /* ---------- 技术分析 ---------- */
-const SIGNAL_BADGE = {"买入":"red","偏多":"red","中性":"secondary","偏空":"green","卖出":"green"};
+const SIGNAL_BADGE = {"买入":"signal signal-buy","偏多":"signal signal-bull","中性":"signal signal-neutral","偏空":"signal signal-bear","卖出":"signal signal-sell"};
+const SIGNAL_EDGE = {"买入":"signal-edge-bull","偏多":"signal-edge-bull","中性":"signal-edge-neutral","偏空":"signal-edge-bear","卖出":"signal-edge-bear"};
 function meter(label, val, hotAt=70, coldAt=30){
   const v = Math.max(0, Math.min(100, val ?? 0));
   const cls = v >= hotAt ? "hot" : v <= coldAt ? "cold" : "";
-  return `<div class="meter"><div class="meter-label"><span>${label}</span><span class="num">${fmt(val)}</span></div>
+  return `<div class="meter"><div class="meter-label"><span>${label}</span><span class="num ${cls}">${fmt(val)}</span></div>
     <div class="meter-track"><div class="meter-fill ${cls}" style="width:${v}%"></div><div class="meter-mid"></div></div></div>`;
 }
 function sparkline(points){
@@ -84,8 +85,10 @@ function sparkline(points){
   const w=300,h=44,min=Math.min(...points),max=Math.max(...points),rg=(max-min)||1;
   const pts = points.map((p,i)=>`${(i/(points.length-1)*w).toFixed(1)},${(h-3-(p-min)/rg*(h-6)).toFixed(1)}`).join(" ");
   const up = points[points.length-1] >= points[0];
+  const col = up ? "#dc2626" : "#16a34a";
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <polyline points="${pts}" fill="none" stroke="${up?"#dc2626":"#16a34a"}" stroke-width="1.8"/></svg>
+    <polygon points="0,${h} ${pts} ${w},${h}" fill="${col}" opacity="0.08"/>
+    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2"/></svg>
     <div class="row muted small"><span>近30日低 <span class="num">${fmt(min)}</span></span><span class="spacer"></span>
     <span>高 <span class="num">${fmt(max)}</span></span></div>`;
 }
@@ -96,14 +99,14 @@ async function renderTech(){
   el.innerHTML = `<h1>技术分析</h1><p class="sub">${d.tradeDate} 收盘 · 数据来源：${esc(d.sourceLabel)} · 量比 / MACD(12,26,9) / KDJ(9,3,3) / RSI(14)</p>
     <div class="headline-card"><p class="headline">${esc(d.headline)}</p>
       <div class="dist">${seg(c.buy+c.bull,"#dc2626")}${seg(c.neutral,"#d4d4d8")}${seg(c.bear+c.sell,"#16a34a")}</div>
-      <div class="row muted small"><span>偏多/买入 ${c.buy+c.bull}</span><span>中性 ${c.neutral}</span><span>偏空/卖出 ${c.bear+c.sell}</span>
+      <div class="row muted small"><span><span class="legend-dot" style="background:#dc2626"></span>偏多/买入 ${c.buy+c.bull}</span><span><span class="legend-dot" style="background:#d4d4d8"></span>中性 ${c.neutral}</span><span><span class="legend-dot" style="background:#16a34a"></span>偏空/卖出 ${c.bear+c.sell}</span>
       <span class="spacer"></span><span>最强 ${esc(d.strongestName)} · 最弱 ${esc(d.weakestName)}</span></div></div>
     <div class="grid grid-2">${d.indices.map(i => `
-      <article class="card">
+      <article class="card ${SIGNAL_EDGE[i.signal]||""}">
         <div class="row"><h3>${esc(i.name)}</h3><span class="muted small num">${esc(i.code)}</span>
           <span class="spacer"></span><span class="badge ${SIGNAL_BADGE[i.signal]||"secondary"}">${esc(i.signal)}</span></div>
         <div class="row"><span class="big-num num">${fmt(i.close)}</span>
-          <span class="num ${i.changePct>0?"up":i.changePct<0?"down":"muted"}">${i.changePct>0?"▲":i.changePct<0?"▼":"—"} ${sign(i.changePct)}</span>
+          <span class="num chg ${i.changePct>0?"up":i.changePct<0?"down":"muted"}">${i.changePct>0?"▲":i.changePct<0?"▼":"—"} ${sign(i.changePct)}</span>
           <span class="muted small">量比 <span class="num">${fmt(i.volumeRatio)}</span> ${esc(i.volumeLabel)}</span></div>
         ${sparkline(i.spark)}
         <p>${esc(i.reason)}</p>
