@@ -85,6 +85,35 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .headline-card .headline{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0}
 .dist{display:flex;height:12px;gap:2px;border-radius:999px;overflow:hidden;background:var(--muted);margin:12px 0 8px}
 .dist span{display:block;height:100%}
+/* 技术分析：决策优先 */
+.decision-card{background:var(--card);border:1px solid var(--border);border-left:4px solid #d4d4d8;
+  border-radius:var(--radius);padding:22px 24px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.decision-bull{border-left-color:#dc2626}
+.decision-bear{border-left-color:#16a34a}
+.decision-eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted-foreground)}
+.decision-title{margin:4px 0 6px;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.decision-bull .decision-title{color:#b91c1c}
+.decision-bear .decision-title{color:#15803d}
+.decision-sub{margin:0;color:var(--muted-foreground);font-size:14.5px}
+.decision-card .dist{margin:14px 0 2px}
+.tech-card{gap:6px}
+.signal-row{gap:10px}
+.badge.signal-lg{font-size:18px;font-weight:700;padding:5px 16px;border-radius:10px;letter-spacing:.04em}
+.signal-action{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.tech-reason{font-size:14px}
+.tech-details{border-top:1px solid var(--border);padding-top:8px;margin-top:2px}
+.tech-details summary{font-size:13px;color:var(--muted-foreground);cursor:pointer;list-style:none}
+.tech-details summary::-webkit-details-marker{display:none}
+.tech-details summary::after{content:" ▸";font-size:11px}
+.tech-details[open] summary::after{content:" ▾"}
+.tech-details .meter{margin-top:8px;opacity:.75}
+.tech-details .meter-label{font-size:12.5px}
+.tech-details .meter-track{height:5px}
+.tech-details .meter-fill{background:#a1a1aa}
+.tech-details .meter-fill.hot{background:#f87171}
+.tech-details .meter-fill.cold{background:#4ade80}
+.tech-meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;
+  font-size:13px;color:var(--muted-foreground)}
 .meter{margin:2px 0}
 .meter-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted-foreground)}
 .meter-track{position:relative;height:9px;background:var(--muted);border-radius:999px;margin-top:3px}
@@ -92,7 +121,7 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .meter-fill.hot{background:#dc2626} .meter-fill.cold{background:#16a34a}
 .meter-label .hot{color:#dc2626;font-weight:700} .meter-label .cold{color:#16a34a;font-weight:700}
 .meter-mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#a1a1aa}
-.spark{width:100%;height:44px;display:block}
+.spark{width:100%;height:34px;display:block;opacity:.85}
 .stars{color:#f59e0b;letter-spacing:1px;font-size:14px}
 .stars .off{color:#e4e4e7}
 .kv{font-size:14.5px}
@@ -124,6 +153,8 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
   .snapshot-note{display:none}
   .grid,.grid-2{grid-template-columns:1fr}
   h1{font-size:22px}
+  .decision-title{font-size:24px}
+  .decision-card{padding:18px}
   .input[type=search]{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
