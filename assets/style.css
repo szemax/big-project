@@ -142,6 +142,24 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .heat-mini span{display:block;height:100%;background:#a1a1aa;border-radius:999px}
 .heat-chip.on .heat-mini{background:rgba(255,255,255,.25)}
 .heat-chip.on .heat-mini span{background:#fff}
+/* 炒作年历 */
+.cal-hero{display:flex;flex-direction:column;gap:8px}
+.cal-hero p{margin:0}
+.cal-hero .headline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.cal-cell{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;font:inherit;color:inherit;
+  transition:border-color .15s,background .15s}
+.cal-cell:hover{border-color:#d4d4d8}
+.cal-cell.current{border-color:var(--primary);border-width:1.5px}
+.cal-cell.selected{background:var(--muted)}
+.cal-cell-top{display:flex;align-items:center;justify-content:space-between;width:100%;
+  font-size:14px;color:var(--muted-foreground);font-weight:500}
+.cal-cell-theme{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.cal-detail{gap:10px}
+.cal-month-num{font-size:22px;font-weight:700;letter-spacing:-.02em}
+@media (max-width:900px){.cal-grid{grid-template-columns:repeat(3,1fr)}}
 .footer{border-top:1px solid var(--border);padding:20px;color:var(--muted-foreground);font-size:13.5px}
 .footer p{margin:4px 0}
 .module-card{text-decoration:none;color:inherit}
@@ -156,5 +174,7 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
   .decision-title{font-size:24px}
   .decision-card{padding:18px}
   .input[type=search]{flex:1 1 100%}
+  .cal-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cal-cell{padding:12px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -20,6 +20,7 @@ const MODULES = [
   {id:"benefits", label:"全球羊毛"},
   {id:"tools", label:"AI工具雷达"},
   {id:"ideas", label:"创业灵感库"},
+  {id:"calendar", label:"炒作年历"},
 ];
 const DATA = {};
 async function load(name){
@@ -45,11 +46,12 @@ window.addEventListener("hashchange", route);
 async function renderHome(){
   const el = $("#view-home");
   el.innerHTML = `<h1>一个大项目</h1><p class="sub">所有每日任务的统一入口。静态快照版，数据日期见各模块。</p>
-    <div class="grid">${"<div class='skeleton'></div>".repeat(5)}</div>`;
-  const [tech, hot, ben, tools, ideas] = await Promise.all(
-    ["tech","hotspots","benefits","ai-tools","ideas"].map(n => load(n).catch(()=>null)));
+    <div class="grid">${"<div class='skeleton'></div>".repeat(6)}</div>`;
+  const [tech, hot, ben, tools, ideas, cal] = await Promise.all(
+    ["tech","hotspots","benefits","ai-tools","ideas","calendar"].map(n => load(n).catch(()=>null)));
   const topDir = ideas ? Object.entries(ideas.items.reduce((a,i)=>(a[i.direction]=(a[i.direction]||0)+1,a),{}))
     .sort((a,b)=>b[1]-a[1])[0] : null;
+  const calCur = cal ? cal.months[new Date().getMonth()] : null;
   const cards = [
     ["tech","技术分析", tech ? `${tech.tradeDate} · ${tech.headline}` : "数据缺失",
      tech ? `最强 ${tech.strongestName}（${tech.strongestSignal}）· 最弱 ${tech.weakestName}（${tech.weakestSignal}）` : ""],
@@ -61,6 +63,8 @@ async function renderHome(){
      "新发布的 AI 工具与模型"],
     ["ideas","创业灵感库", ideas ? `已存 ${ideas.count} 条灵感` : "数据缺失",
      topDir ? `最热方向：${topDir[0]}（出现 ${topDir[1]} 次）` : ""],
+    ["calendar","板块轮动 · 炒作年历", calCur ? `本月 ${calCur.month}月 · ${calCur.theme}（真实性 ${calCur.rating}）` : "数据缺失",
+     calCur ? `关注：${calCur.focus.slice(0,3).join(" / ")}` : ""],
   ];
   el.innerHTML = `<h1>一个大项目</h1><p class="sub">所有每日任务的统一入口。静态快照版，数据日期见各模块。</p>
     <div class="grid">${cards.map(([id,t,s,d]) => `
@@ -332,6 +336,46 @@ async function renderIdeas(){
   draw("all", "");
 }
 
+/* ---------- 板块轮动 · 炒作年历 ---------- */
+const RATING_BADGE = {"强":"dark","中":"amber","弱":"secondary"};
+function calDetail(m, legend){
+  return `<div class="row"><span class="cal-month-num num">${m.month}月</span><h3>${esc(m.theme)}</h3>
+      <span class="badge ${RATING_BADGE[m.rating]||"secondary"}">真实性 ${esc(m.rating)}</span>
+      <span class="muted small">${esc(legend[m.rating]||"")}</span></div>
+    <p class="kv"><b>核心逻辑</b>${esc(m.logic)}</p>
+    <div class="row">${m.focus.map(f=>`<span class="badge">${esc(f)}</span>`).join("")}</div>
+    <p class="kv"><b>评级依据</b>${esc(m.basis)}</p>
+    <p class="kv"><b>风险提醒</b>${esc(m.risk)}</p>`;
+}
+async function renderCalendar(){
+  const el = $("#view-calendar"); const d = await load("calendar");
+  const curIdx = new Date().getMonth();
+  const cur = d.months[curIdx], next = d.months[(curIdx+1)%12];
+  el.innerHTML = `<h1>${esc(d.title)}</h1><p class="sub">${esc(d.subtitle)}</p>
+    <div class="headline-card cal-hero">
+      <p class="decision-eyebrow">本月重点 · ${cur.month}月</p>
+      <p class="headline">${esc(cur.theme)} <span class="badge ${RATING_BADGE[cur.rating]||"secondary"}">真实性 ${esc(cur.rating)}</span></p>
+      <p>${esc(cur.logic)}</p>
+      <div class="row">${cur.focus.map(f=>`<span class="badge">${esc(f)}</span>`).join("")}</div>
+      <p class="muted small">下月预告：${next.month}月 · ${esc(next.theme)}（真实性 ${esc(next.rating)}）——${esc(next.logic)}</p>
+    </div>
+    <div class="cal-grid">${d.months.map((m,i)=>`
+      <button class="cal-cell${i===curIdx?" current":""}${i===curIdx?" selected":""}" data-month="${i}"
+        aria-label="${m.month}月 ${esc(m.theme)}，真实性${esc(m.rating)}">
+        <span class="cal-cell-top"><span class="num">${m.month}月</span>
+        ${i===curIdx?'<span class="badge dark">本月</span>':`<span class="badge ${RATING_BADGE[m.rating]||"secondary"}">${esc(m.rating)}</span>`}</span>
+        <span class="cal-cell-theme">${esc(m.theme)}</span>
+      </button>`).join("")}</div>
+    <article class="card cal-detail" id="calDetail">${calDetail(cur, d.ratingLegend)}</article>
+    <p class="muted small" style="margin-top:16px">${esc(d.disclaimer)}</p>`;
+  const cells = el.querySelectorAll(".cal-cell");
+  cells.forEach(c => c.addEventListener("click", () => {
+    cells.forEach(x => x.classList.toggle("selected", x === c));
+    $("#calDetail").innerHTML = calDetail(d.months[Number(c.dataset.month)], d.ratingLegend);
+  }));
+}
+
 const RENDER = {home:renderHome, tech:renderTech, hotspots:renderHotspots,
-                benefits:renderBenefits, tools:renderTools, ideas:renderIdeas};
+                benefits:renderBenefits, tools:renderTools, ideas:renderIdeas,
+                calendar:renderCalendar};
 route();
