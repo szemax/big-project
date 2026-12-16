@@ -159,31 +159,46 @@ function sparkline(points){
     <polygon points="0,${h} ${pts} ${w},${h}" fill="${col}" opacity="0.05"/>
     <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.4" opacity="0.75"/></svg>`;
 }
-async function renderTech(){
-  const el = $("#view-tech"); const d = await load("tech");
-  const c = d.counts, total = Object.values(c).reduce((a,b)=>a+b,0) || 1;
-  const bullN = c.buy + c.bull, bearN = c.bear + c.sell;
-  const decision = bullN > total/2 ? ["bull","整体偏多 · 可积极关注"]
-                 : bearN > total/2 ? ["bear","整体偏空 · 今天以观望为主"]
-                 : ["mixed","信号分化 · 挑强的做"];
-  const seg = (n,color)=> n?`<span style="width:${n/total*100}%;background:${color}"></span>`:"";
-  el.innerHTML = `<h1>技术分析</h1><p class="sub">${d.tradeDate} 收盘 · 数据来源：${esc(d.sourceLabel)}</p>
-    <div class="decision-card decision-${decision[0]}">
-      <p class="decision-eyebrow">今日决策</p>
-      <p class="decision-title">${decision[1]}</p>
-      <p class="decision-sub">${esc(d.headline)} · 偏多 ${bullN} / 中性 ${c.neutral} / 偏空 ${bearN}
-        · 最强 ${esc(d.strongestName)}（${esc(d.strongestSignal)}）· 最弱 ${esc(d.weakestName)}（${esc(d.weakestSignal)}）</p>
-      <div class="dist">${seg(bullN,"#dc2626")}${seg(c.neutral,"#d4d4d8")}${seg(bearN,"#16a34a")}</div>
-    </div>
-    <div class="grid grid-2">${d.indices.map(i => `
+/* 技术分析分组：A股宽基 / 红利策略 / 全球股市 / 贵金属（旧数据无 group 时全部归 A股宽基） */
+const TECH_GROUPS = [
+  {id:"a-share", label:"A股宽基", desc:"大盘方向与风格：大盘 / 成长 / 中小盘"},
+  {id:"dividend", label:"红利策略", desc:"高股息与低波动，偏防御"},
+  {id:"global", label:"全球股市", desc:"美股、日股、韩股的风险偏好"},
+  {id:"metals", label:"贵金属", desc:"避险与通胀预期"},
+];
+function techCounts(items){
+  const c = {buy:0,bull:0,neutral:0,bear:0,sell:0};
+  const key = {"买入":"buy","偏多":"bull","中性":"neutral","偏空":"bear","卖出":"sell"};
+  items.forEach(i => { if (key[i.signal]) c[key[i.signal]]++; });
+  return c;
+}
+function techSummary(items){
+  const ok = items.filter(i => i.signal);
+  const c = techCounts(ok);
+  const up = ok.filter(i => i.changePct > 0).length;
+  const down = ok.filter(i => i.changePct < 0).length;
+  const flat = ok.length - up - down;
+  const ranked = [...ok].sort((a,b) => ((b.score??0)-(a.score??0)) || ((b.rsi??0)-(a.rsi??0)));
+  return {c, bullN:c.buy+c.bull, bearN:c.bear+c.sell, up, down, flat,
+          strongest:ranked[0], weakest:ranked[ranked.length-1]};
+}
+function techCard(i, tradeDate){
+  if (!i.signal) return `
+      <article class="card tech-card">
+        <div class="row"><h3>${esc(i.name)}</h3><span class="muted small num">${esc(i.code)}</span></div>
+        <p class="muted tech-reason">${esc(i.reason || "数据暂缺，下次更新重试。")}</p>
+      </article>`;
+  return `
       <article class="card tech-card ${SIGNAL_EDGE[i.signal]||""}">
         <div class="row signal-row">
           <span class="badge signal-lg ${SIGNAL_BADGE[i.signal]||"secondary"}">${esc(i.signal)}</span>
           <span class="signal-action">${esc(SIGNAL_ACTION[i.signal]||"")}</span>
         </div>
         <div class="row"><h3>${esc(i.name)}</h3><span class="muted small num">${esc(i.code)}</span>
+          ${i.dataDate && i.dataDate !== tradeDate ? `<span class="muted small num">${esc(i.dataDate)}</span>` : ""}
           <span class="spacer"></span>
           <span class="big-num num">${fmt(i.close)}</span>
+          ${i.unit && i.unit !== "点" ? `<span class="muted small">${esc(i.unit)}</span>` : ""}
           <span class="num chg ${i.changePct>0?"up":i.changePct<0?"down":"muted"}">${i.changePct>0?"▲":i.changePct<0?"▼":"—"} ${sign(i.changePct)}</span></div>
         <p class="muted tech-reason">${esc(i.reason)}</p>
         ${sparkline(i.spark)}
@@ -191,14 +206,48 @@ async function renderTech(){
           <summary>指标细节</summary>
           ${meter("RSI(14)", i.rsi)}${meter("KDJ · K", i.kdjK, 80, 20)}
           <div class="tech-meta num">
-            <span>量比 ${fmt(i.volumeRatio)} ${esc(i.volumeLabel)}</span>
+            <span>量比 ${fmt(i.volumeRatio)}${i.volumeLabel ? " " + esc(i.volumeLabel) : ""}</span>
             <span>MACD ${esc(i.macdState)} · ${esc(i.macdHistTrend)}</span>
             <span>DIF ${fmt(i.macdDif)} / DEA ${fmt(i.macdDea)}</span>
             <span>K ${fmt(i.kdjK)} · D ${fmt(i.kdjD)} · J ${fmt(i.kdjJ)} ${esc(i.kdjState)}</span>
           </div>
         </details>
-      </article>`).join("")}</div>
-    <p class="muted small" style="margin-top:16px">口径：量比（对5日均量）/ MACD(12,26,9) / KDJ(9,3,3) / RSI(14)。更新机制：Muse 版每个交易日 15:30 自动更新；仓库版可用 scripts/tech_analysis.py 重新生成 data/tech.json。技术指标是概率工具，信号仅供参考，不构成投资建议。</p>`;
+      </article>`;
+}
+async function renderTech(){
+  const el = $("#view-tech"); const d = await load("tech");
+  const items = d.indices || [];
+  const grouped = TECH_GROUPS.map(g => ({...g,
+    items: items.filter(i => (i.group || "a-share") === g.id)}))
+    .filter(g => g.items.length);
+  /* 决策横幅以 A股宽基组为主（无分组旧数据即全部） */
+  const core = grouped.find(g => g.id === "a-share") || grouped[0];
+  const s = techSummary(core.items);
+  const total = s.bullN + s.c.neutral + s.bearN || 1;
+  const decision = s.bullN > total/2 ? ["bull","A股整体偏多 · 可积极关注"]
+                 : s.bearN > total/2 ? ["bear","A股整体偏空 · 今天以观望为主"]
+                 : ["mixed","A股信号分化 · 挑强的做"];
+  const seg = (n,color)=> n?`<span style="width:${n/total*100}%;background:${color}"></span>`:"";
+  const others = grouped.filter(g => g !== core).map(g => {
+    const gs = techSummary(g.items);
+    return `${g.label} 偏多${gs.bullN}/偏空${gs.bearN}`;
+  }).join(" · ");
+  el.innerHTML = `<h1>技术分析</h1><p class="sub">${d.tradeDate} 收盘 · 数据来源：${esc(d.sourceLabel)} · 共 ${items.length} 个品种</p>
+    <div class="decision-card decision-${decision[0]}">
+      <p class="decision-eyebrow">今日决策 · A股宽基</p>
+      <p class="decision-title">${decision[1]}</p>
+      <p class="decision-sub">${esc(d.headline)} · 偏多 ${s.bullN} / 中性 ${s.c.neutral} / 偏空 ${s.bearN}
+        ${s.strongest ? `· 最强 ${esc(s.strongest.name)}（${esc(s.strongest.signal)}）· 最弱 ${esc(s.weakest.name)}（${esc(s.weakest.signal)}）` : ""}</p>
+      ${others ? `<p class="decision-sub decision-groups">${esc(others)}</p>` : ""}
+      <div class="dist">${seg(s.bullN,"#dc2626")}${seg(s.c.neutral,"#d4d4d8")}${seg(s.bearN,"#16a34a")}</div>
+    </div>
+    ${grouped.map(g => { const gs = techSummary(g.items); return `
+    <section class="module-group tech-group" aria-label="${g.label}">
+      <div class="group-head"><h2>${g.label}</h2><p class="group-desc">${g.desc}</p>
+        <p class="tech-group-summary">${gs.up}涨${gs.down}跌${gs.flat?gs.flat+"平":""} · 偏多 ${gs.bullN} / 中性 ${gs.c.neutral} / 偏空 ${gs.bearN}${gs.strongest ? ` · 最强 ${esc(gs.strongest.name)}（${esc(gs.strongest.signal)}）` : ""}</p></div>
+      <div class="grid grid-2">${g.items.map(i => techCard(i, d.tradeDate)).join("")}</div>
+    </section>`; }).join("")}
+    <p class="muted small" style="margin-top:16px">口径：量比（对5日均量，无成交量品种显示 —）/ MACD(12,26,9) / KDJ(9,3,3) / RSI(14)。海外品种为当地最近一个交易日收盘。更新机制：Muse 版每个交易日 15:30 自动更新；仓库版可用 scripts/tech_analysis.py 重新生成 data/tech.json。技术指标是概率工具，信号仅供参考，不构成投资建议。</p>`;
 }
 
 /* ---------- 市场热点 ---------- */

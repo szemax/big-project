@@ -116,6 +116,10 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .decision-sub{margin:0;color:var(--muted-foreground);font-size:14.5px}
 .decision-card .dist{margin:14px 0 2px}
 .tech-card{gap:6px}
+.decision-groups{margin-top:4px;font-size:13.5px}
+.tech-group{margin-top:34px}
+.tech-group-summary{margin:0 0 0 auto;color:var(--muted-foreground);font-size:14px}
+@media (max-width:640px){.tech-group-summary{margin-left:0;flex-basis:100%}}
 .signal-row{gap:10px}
 .badge.signal-lg{font-size:18px;font-weight:700;padding:5px 16px;border-radius:10px;letter-spacing:.04em}
 .signal-action{font-size:17px;font-weight:600;letter-spacing:-.01em}
