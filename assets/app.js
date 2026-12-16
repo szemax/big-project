@@ -13,15 +13,19 @@ try { state = {...state, ...JSON.parse(localStorage.getItem(LS_KEY) || "{}")}; }
 const save = () => localStorage.setItem(LS_KEY, JSON.stringify(state));
 const toggle = (bucket, key) => { state[bucket][key] = !state[bucket][key]; if (!state[bucket][key]) delete state[bucket][key]; save(); };
 
-const MODULES = [
-  {id:"home", label:"首页"},
-  {id:"tech", label:"技术分析"},
-  {id:"hotspots", label:"市场热点"},
-  {id:"benefits", label:"全球羊毛"},
-  {id:"tools", label:"AI工具雷达"},
-  {id:"ideas", label:"创业灵感库"},
-  {id:"calendar", label:"炒作年历"},
+/* 模块分组：金融量化 / 创业链路（雷达→热点→灵感，有先后）/ 福利羊毛 */
+const GROUPS = [
+  {id:"finance", label:"金融量化", desc:"看市场方向与节奏：指数信号 + 季节性轮动。",
+   modules:[{id:"tech", label:"技术分析"}, {id:"calendar", label:"炒作年历"}]},
+  {id:"startup", label:"创业链路", desc:"先用雷达发现新工具，再看市场热点，最后沉淀成灵感。",
+   chain:true,
+   modules:[{id:"tools", label:"AI工具雷达", step:"1 · 发现"},
+            {id:"hotspots", label:"市场热点", step:"2 · 看市场"},
+            {id:"ideas", label:"创业灵感库", step:"3 · 挖灵感"}]},
+  {id:"perks", label:"福利羊毛", desc:"免费额度与促销活动，能领的别错过。",
+   modules:[{id:"benefits", label:"全球羊毛"}]},
 ];
+const MODULES = [{id:"home", label:"首页"}, ...GROUPS.flatMap(g => g.modules)];
 const DATA = {};
 async function load(name){
   if (DATA[name]) return DATA[name];
@@ -39,7 +43,12 @@ function route(){
   RENDER[cur] && RENDER[cur]();
   window.scrollTo({top:0});
 }
-$("#nav").innerHTML = MODULES.map(m => `<a href="#${m.id}" data-id="${m.id}">${m.label}</a>`).join("");
+$("#nav").innerHTML = `<a href="#home" data-id="home">首页</a>` + GROUPS.map(g =>
+  `<span class="nav-sep" aria-hidden="true"></span><span class="nav-group-label">${g.label}</span>` +
+  g.modules.map((m,i) =>
+    (g.chain && i ? `<span class="nav-arrow" aria-hidden="true">→</span>` : "") +
+    `<a href="#${m.id}" data-id="${m.id}">${m.label}</a>`).join("")
+).join("");
 window.addEventListener("hashchange", route);
 
 /* ---------- 首页 ---------- */
@@ -52,26 +61,32 @@ async function renderHome(){
   const topDir = ideas ? Object.entries(ideas.items.reduce((a,i)=>(a[i.direction]=(a[i.direction]||0)+1,a),{}))
     .sort((a,b)=>b[1]-a[1])[0] : null;
   const calCur = cal ? cal.months[new Date().getMonth()] : null;
-  const cards = [
-    ["tech","技术分析", tech ? `${tech.tradeDate} · ${tech.headline}` : "数据缺失",
+  const cards = {
+    tech:["技术分析", tech ? `${tech.tradeDate} · ${tech.headline}` : "数据缺失",
      tech ? `最强 ${tech.strongestName}（${tech.strongestSignal}）· 最弱 ${tech.weakestName}（${tech.weakestSignal}）` : ""],
-    ["hotspots","市场热点", hot ? `${hot.reportDate} · ${hot.summary}` : "数据缺失",
-     hot ? `${hot.hotspots.length} 个热点 · ${hot.ideas.length} 条当日灵感` : ""],
-    ["benefits","全球羊毛", ben ? `共 ${ben.count} 条（AI羊毛 ${ben.items.filter(i=>i.category==="ai").length} · 购物大促 ${ben.items.filter(i=>i.category!=="ai").length}）` : "数据缺失",
-     "免费层、免费额度与返现活动"],
-    ["tools","AI工具雷达", tools ? `收录 ${tools.count} 个 · 值得试 ${tools.items.filter(i=>i.verdict==="值得试").length} 个` : "数据缺失",
-     "新发布的 AI 工具与模型"],
-    ["ideas","创业灵感库", ideas ? `已存 ${ideas.count} 条灵感` : "数据缺失",
-     topDir ? `最热方向：${topDir[0]}（出现 ${topDir[1]} 次）` : ""],
-    ["calendar","板块轮动 · 炒作年历", calCur ? `本月 ${calCur.month}月 · ${calCur.theme}（真实性 ${calCur.rating}）` : "数据缺失",
+    calendar:["板块轮动 · 炒作年历", calCur ? `本月 ${calCur.month}月 · ${calCur.theme}（真实性 ${calCur.rating}）` : "数据缺失",
      calCur ? `关注：${calCur.focus.slice(0,3).join(" / ")}` : ""],
-  ];
+    tools:["AI工具雷达", tools ? `收录 ${tools.count} 个 · 值得试 ${tools.items.filter(i=>i.verdict==="值得试").length} 个` : "数据缺失",
+     "新发布的 AI 工具与模型"],
+    hotspots:["市场热点", hot ? `${hot.reportDate} · ${hot.summary}` : "数据缺失",
+     hot ? `${hot.hotspots.length} 个热点 · ${hot.ideas.length} 条当日灵感` : ""],
+    ideas:["创业灵感库", ideas ? `已存 ${ideas.count} 条灵感` : "数据缺失",
+     topDir ? `最热方向：${topDir[0]}（出现 ${topDir[1]} 次）` : ""],
+    benefits:["全球羊毛", ben ? `共 ${ben.count} 条（AI羊毛 ${ben.items.filter(i=>i.category==="ai").length} · 购物大促 ${ben.items.filter(i=>i.category!=="ai").length}）` : "数据缺失",
+     "免费层、免费额度与返现活动"],
+  };
   el.innerHTML = `<h1>一个大项目</h1><p class="sub">所有每日任务的统一入口。静态快照版，数据日期见各模块。</p>
-    <div class="grid">${cards.map(([id,t,s,d]) => `
-      <a class="card module-card" href="#${id}"><h3>${t}</h3>
-      <p class="status">${esc(s)}</p><p class="muted">${esc(d)}</p></a>`).join("")}
-      <div class="card"><h3 class="muted">＋ 新模块</h3><p class="muted">以后新任务加在这里。</p></div>
-    </div>`;
+    ${GROUPS.map(g => `
+    <section class="module-group" aria-label="${g.label}">
+      <div class="group-head"><h2>${g.label}</h2><p class="group-desc">${g.desc}</p></div>
+      <div class="grid">${g.modules.map(m => { const [t,s,d] = cards[m.id]; return `
+        <a class="card module-card" href="#${m.id}">
+          ${m.step ? `<span class="badge secondary step-badge">${m.step}</span>` : ""}
+          <h3>${t}</h3>
+          <p class="status">${esc(s)}</p><p class="muted">${esc(d)}</p></a>`; }).join("")}
+      </div>
+    </section>`).join("")}
+    <div class="card new-module-card"><h3 class="muted">＋ 新模块</h3><p class="muted">以后新任务按类别加进上面的分组。</p></div>`;
   $("#snapshotNote").textContent = "快照 2026-12-16";
 }
 
