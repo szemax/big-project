@@ -15,8 +15,9 @@ const toggle = (bucket, key) => { state[bucket][key] = !state[bucket][key]; if (
 
 /* 模块分组：金融量化 / 创业链路（雷达→热点→灵感，有先后）/ 福利羊毛 */
 const GROUPS = [
-  {id:"finance", label:"金融量化", desc:"看市场方向与节奏：指数信号 + 季节性轮动。",
-   modules:[{id:"tech", label:"技术分析"}, {id:"calendar", label:"炒作年历"}]},
+  {id:"finance", label:"金融量化", desc:"看市场方向与节奏：指数信号 + 选股扫描 + 季节性轮动。",
+   modules:[{id:"tech", label:"技术分析"}, {id:"stocks", label:"全市场选股雷达"},
+            {id:"calendar", label:"炒作年历"}]},
   {id:"startup", label:"创业链路", desc:"先用雷达发现新工具，再看市场热点，最后沉淀成灵感。",
    chain:true,
    modules:[{id:"tools", label:"AI工具雷达", step:"1 · 发现"},
@@ -103,15 +104,17 @@ window.addEventListener("hashchange", route);
 async function renderHome(){
   const el = $("#view-home");
   el.innerHTML = `<h1>一个大项目</h1><p class="sub">所有每日任务的统一入口。静态快照版，数据日期见各模块。</p>
-    <div class="grid">${"<div class='skeleton'></div>".repeat(6)}</div>`;
-  const [tech, hot, ben, tools, ideas, cal] = await Promise.all(
-    ["tech","hotspots","benefits","ai-tools","ideas","calendar"].map(n => load(n).catch(()=>null)));
+    <div class="grid">${"<div class='skeleton'></div>".repeat(7)}</div>`;
+  const [tech, hot, ben, tools, ideas, cal, stocks] = await Promise.all(
+    ["tech","hotspots","benefits","ai-tools","ideas","calendar","stocks"].map(n => load(n).catch(()=>null)));
   const topDir = ideas ? Object.entries(ideas.items.reduce((a,i)=>(a[i.direction]=(a[i.direction]||0)+1,a),{}))
     .sort((a,b)=>b[1]-a[1])[0] : null;
   const calCur = cal ? cal.months[new Date().getMonth()] : null;
   const cards = {
     tech:["技术分析", tech ? `${tech.tradeDate} · ${tech.headline}` : "数据缺失",
      tech ? `最强 ${tech.strongestName}（${tech.strongestSignal}）· 最弱 ${tech.weakestName}（${tech.weakestSignal}）` : ""],
+    stocks:["全市场选股雷达", stocks ? `${stocks.tradeDate} · 候选 ${stocks.candidates.length} 只` : "数据缺失",
+     stocks?.candidates?.[0] ? `最高分 ${stocks.candidates[0].name}（${stocks.candidates[0].totalScore}分）· 未回测验证` : ""],
     calendar:["板块轮动 · 炒作年历", calCur ? `本月 ${calCur.month}月 · ${calCur.theme}（真实性 ${calCur.rating}）` : "数据缺失",
      calCur ? `关注：${calCur.focus.slice(0,3).join(" / ")}` : ""],
     tools:["AI工具雷达", tools ? `收录 ${tools.count} 个 · 值得试 ${tools.items.filter(i=>i.verdict==="值得试").length} 个` : "数据缺失",
@@ -487,7 +490,97 @@ async function renderCalendar(){
   }));
 }
 
-const RENDER = {home:renderHome, tech:renderTech, hotspots:renderHotspots,
-                benefits:renderBenefits, tools:renderTools, ideas:renderIdeas,
-                calendar:renderCalendar};
+/* ---------- 全市场选股雷达 ---------- */
+const VOTE_BADGE = {"1":"signal signal-bull","0":"signal signal-neutral","-1":"signal signal-bear"};
+const VOTE_LABEL = {"1":"偏多","0":"中性","-1":"偏空"};
+function scoreBar(label, val, full){
+  const pct = Math.max(0, Math.min(100, val / full * 100));
+  return `<div class="score-row"><span class="score-label">${label}</span>
+    <span class="score-track"><span class="score-fill" style="width:${pct}%"></span></span>
+    <span class="num score-val">${fmt(val,1)}/${full}</span></div>`;
+}
+function stockCard(c, rank){
+  const s = c.scores, votes = c.tech?.groupVotes || {};
+  const capm = c.capm, ddm = c.ddm;
+  return `<article class="card stock-card">
+    <div class="row"><span class="rank-badge num">${rank}</span><h3>${esc(c.name)}</h3>
+      <span class="muted small num">${esc(c.code)}</span>
+      ${c.industry ? `<span class="badge secondary">${esc(c.industry)}</span>` : ""}
+      <span class="spacer"></span>
+      <span class="big-num num">${fmt(c.price)}</span>
+      <span class="num chg ${c.changePct>0?"up":c.changePct<0?"down":"muted"}">${c.changePct>0?"▲":c.changePct<0?"▼":"—"} ${sign(c.changePct)}</span></div>
+    <div class="row"><span class="badge signal-lg ${c.totalScore>=60?"signal-bull":c.totalScore>=45?"signal-neutral":"signal-bear"}">总分 ${fmt(c.totalScore,1)}</span>
+      <span class="muted small num">PE ${fmt(c.peTtm,1)} · PB ${fmt(c.pb)} · ROE ${fmt(c.roe,1)}% · 市值 ${fmt(c.marketCapYi,0)}亿</span></div>
+    ${scoreBar("价值", s.value, 30)}${scoreBar("质量", s.quality, 25)}
+    ${scoreBar("成长", s.growth, 20)}${scoreBar("技术", s.tech, 15)}
+    ${c.riskDeduction ? `<p class="risk-line">风险扣分 −${fmt(c.riskDeduction,1)}</p>` : ""}
+    <p class="kv"><b>入选理由</b>${c.reasons.map(esc).join("；")}</p>
+    <p class="kv"><b>风险提示</b>${c.riskNotes.map(esc).join("；")}</p>
+    <div class="row">${Object.entries(votes).map(([g,v]) =>
+      `<span class="badge ${v==null?"secondary":VOTE_BADGE[String(v)]}">${g} ${v==null?"—":VOTE_LABEL[String(v)]}</span>`).join("")}</div>
+    <details class="tech-details"><summary>分项与指标细节</summary>
+      <div class="tech-meta num">
+        <span>毛利率 ${fmt(c.grossMargin,1)}%</span><span>营收同比 ${fmt(c.revGrowth,1)}%</span>
+        <span>净利同比 ${fmt(c.profitGrowth,1)}%</span><span>资产负债率 ${fmt(c.debtRatio,1)}%</span>
+        <span>换手 ${fmt(c.turnoverPct)}%</span><span>成交额 ${fmt(c.amountYi)}亿</span>
+        ${c.missing?.length ? `<span>缺失字段：${esc(c.missing.join("、"))}（该项记0）</span>` : ""}
+      </div>
+      ${capm ? `<p class="kv"><b>CAPM</b>Beta ${fmt(capm.beta,2)} · Alpha年化 ${fmt(capm.alphaAnnualPct,1)}% · 年化波动 ${fmt(capm.volAnnualPct,1)}% · 期望收益 ${fmt(capm.expectedReturnPct,1)}%（Rf与溢价为假设值）</p>` : ""}
+      ${ddm?.applicable
+        ? `<p class="kv"><b>DDM</b>近12月股息 ${fmt(ddm.trailing12mDividend,2)}元（股息率 ${fmt(ddm.dividendYieldPct,1)}%）· 价值区间 g0% ${fmt(ddm.values.g0)} / g2% ${fmt(ddm.values.g2)} / g4% ${fmt(ddm.values.g4)} 元 · g2档较现价 ${ddm.vsPricePct>0?"+":""}${fmt(ddm.vsPricePct,1)}%</p>`
+        : `<p class="kv"><b>DDM</b>${esc(ddm?.reason || "不适用")}</p>`}
+      <div class="tech-meta">${Object.entries(c.tech?.indicators || {}).map(([n,i]) =>
+        `<span>${n} ${i.value==null?"":fmt(i.value)} ${esc(i.note)}</span>`).join("")}</div>
+    </details></article>`;
+}
+async function renderStocks(){
+  const el = $("#view-stocks"); const d = await load("stocks");
+  const p = d.portfolio;
+  el.innerHTML = `<h1>全市场选股雷达</h1>
+    <p class="sub">${esc(d.tradeDate)} · ${esc(d.dataNote)} · ${esc(d.universe.scope)} · 财务 ${esc(d.financeReport.reportName || "")}</p>
+    <div class="decision-card decision-mixed">
+      <p class="decision-eyebrow">今日结论 · 错定价候选（不是真套利）</p>
+      <p class="decision-title">${esc(d.headline)}</p>
+      <p class="decision-sub">扫描 ${d.universe.scanned} 只 → 过滤后 ${d.universe.poolAfterFilter} 只 → Top20。未回测验证，不构成投资建议。</p>
+    </div>
+    <div class="toolbar"><div class="tabs" data-tabs="stocks">
+      ${[["totalScore","总分"],["value","价值"],["quality","质量"],["growth","成长"],["tech","技术"]]
+        .map(([k,l],i)=>`<button data-cat="${k}" class="${i===0?"active":""}">按${l}排序</button>`).join("")}
+    </div><span class="muted small" data-count="stocks"></span></div>
+    <div class="grid grid-2" id="stockList"></div>
+    ${p ? `<h2>组合层（Top20 假设组合）</h2>
+    <article class="card">
+      <p class="kv"><b>等权组合</b>Beta ${fmt(p.equalWeightBeta,2)} · 年化波动 ${fmt(p.equalWeightVolAnnualPct,1)}% · 与沪深300相关性 ${fmt(p.corrWithHs300,2)}（近${p.windowDays}日实算）</p>
+      <p class="kv"><b>行业集中度</b>${p.industryCount} 个行业 · 最多 ${esc(p.topIndustry.name)} ${p.topIndustry.count} 只（${fmt(p.topIndustry.sharePct,0)}%）</p>
+      <p class="kv"><b>逆波动参考权重</b>${p.riskParityWeights.map(w=>`${esc(w.name)} ${fmt(w.weightPct,1)}%`).join(" · ")}</p>
+      <p class="muted small">${esc(p.note)}</p></article>` : ""}
+    <details class="card method-card"><summary>方法与口径（点开看）</summary>
+      <p class="kv"><b>评分</b>价值30（PE/PB全市场分位，负PE不给分）+ 质量25（ROE/毛利率）+ 成长20（营收/净利增速）+ 技术15 − 风险扣分（高换手/追高/负PE/业绩下滑/高负债/高Beta）。字段缺失记0并标注。</p>
+      <p class="kv"><b>过滤</b>剔除ST、停牌、当日涨跌停、上市不足60日、成交额低于3000万。本次剔除：${Object.entries(d.universe.excluded).map(([k,v])=>`${k} ${v}`).join(" · ")}。</p>
+      <p class="kv"><b>技术面</b>13指标五组投票，每组一票防重复计数：趋势 MA/MACD/JS/GDX、震荡 KDJ/RSI/WR/UOS、通道 MIKE/XS/GDX、量价 VOL/OBV、波动 ATR（只提示不投票）。GDX鬼道线无可靠通行公式，v1标注未实现、不投票。</p>
+      <p class="kv"><b>理论层 · CAPM</b>E(R)=Rf+Beta×市场风险溢价。Beta用近250日对沪深300回归。Rf ${fmt(d.assumptions.riskFreeRatePct,1)}%、溢价 ${fmt(d.assumptions.marketPremiumPct,1)}% 为假设值；溢价每±1%，E(R)约±Beta%。局限：单因子、Beta不稳定。</p>
+      <p class="kv"><b>理论层 · DDM</b>V=D1/(r−g)，只对稳定分红股适用，g取0%/2%/4%三档。局限：对g极敏感，不分红股不适用。</p>
+      <p class="kv"><b>理论层 · 资产组合</b>v1给等权组合Beta/波动/相关性与逆波动权重。有效前沿/均值方差优化列二期：收益估计误差大，需收缩估计。</p>
+      <p class="kv"><b>三大坑</b>未来函数（财报按披露日）、幸存者偏差（退市股未纳入）、交易摩擦（T+1/涨跌停/滑点未计）。</p>
+      <p class="muted small">${esc(d.source)}。${esc(d.disclaimer)}</p>
+    </details>`;
+  const draw = cat => {
+    const list = [...d.candidates].sort((a,b) =>
+      cat === "totalScore" ? b.totalScore - a.totalScore
+                           : b.scores[cat] - a.scores[cat]);
+    document.querySelector('[data-count="stocks"]').textContent = `${list.length} 只候选`;
+    $("#stockList").innerHTML = list.map((c,i) => stockCard(c, i+1)).join("");
+  };
+  document.querySelector('[data-tabs="stocks"]').addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll('[data-tabs="stocks"] button')
+      .forEach(x => x.classList.toggle("active", x === b));
+    draw(b.dataset.cat);
+  });
+  draw("totalScore");
+}
+
+const RENDER = {home:renderHome, tech:renderTech, stocks:renderStocks,
+                hotspots:renderHotspots, benefits:renderBenefits,
+                tools:renderTools, ideas:renderIdeas, calendar:renderCalendar};
 route();
