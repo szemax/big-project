@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-17 10:54",
- "tradeDate": "2026-12-17",
- "dataNote": "盘中价，收盘后15:40更新",
- "source": "新浪全市场列表回退（东财clist失败；PE为新浪市盈率口径） + 东方财富业绩报表/分红 + 日K（东方财富前复权日线、新浪未复权日线（东财接口失败回退））",
- "headline": "扫描5222只，候选Top20最高分 天山铝业 81.3分；错定价候选，未回测验证",
+ "generatedAt": "2026-12-18 15:40",
+ "tradeDate": "2026-12-18",
+ "dataNote": "收盘后数据",
+ "source": "东方财富全市场列表（PE为TTM口径） + 东方财富业绩报表/分红 + 日K（东方财富前复权日线、新浪未复权日线（东财接口失败回退））",
+ "headline": "扫描5568只，候选Top20最高分 天山铝业 80.8分；错定价候选，未回测验证",
  "universe": {
-  "total": 5222,
-  "scanned": 5222,
-  "poolAfterFilter": 2834,
+  "total": 5568,
+  "scanned": 5568,
+  "poolAfterFilter": 4030,
   "excluded": {
-   "ST": 192,
-   "停牌或无价": 3,
-   "涨跌停": 41,
-   "上市不足60日": 0,
-   "成交额过低": 2152
+   "ST": 315,
+   "停牌或无价": 225,
+   "涨跌停": 57,
+   "上市不足60日": 5,
+   "成交额过低": 936
   },
   "scope": "沪深A股（不含北交所）"
  },
@@ -30,8 +30,8 @@
   "risk": "扣分项"
  },
  "assumptions": {
-  "riskFreeRatePct": 2.0,
-  "marketPremiumPct": 5.0,
+  "riskFreeRatePct": 2,
+  "marketPremiumPct": 5,
   "note": "Rf与市场风险溢价为标注假设值，非实测；溢价每±1%，E(R)约±Beta%"
  },
  "candidates": [
@@ -40,13 +40,13 @@
    "name": "天山铝业",
    "market": 0,
    "industry": "工业金属",
-   "price": 10.26,
-   "changePct": 1.183,
-   "amountYi": 2.22,
-   "turnoverPct": 0.52746,
-   "peTtm": 9.771,
-   "pb": 1.454,
-   "marketCapYi": 475,
+   "price": 10.35,
+   "changePct": 0.78,
+   "amountYi": 5.52,
+   "turnoverPct": 1.3,
+   "peTtm": 6.06,
+   "pb": 1.53,
+   "marketCapYi": 479,
    "roe": 20.29,
    "grossMargin": 37.5218544906,
    "revGrowth": 22.8460196856,
@@ -54,29 +54,29 @@
    "eps": 1.4,
    "missing": [],
    "scores": {
-    "value": 26.7,
+    "value": 26.2,
     "quality": 22.5,
     "growth": 17.1,
-    "tech": 15.0
+    "tech": 15
    },
-   "riskDeduction": 0.0,
+   "riskDeduction": 0,
    "riskNotes": [
     "暂无实测风险信号，仍需看公告与业绩预告"
    ],
    "tech": {
     "indicators": {
      "MA": {
-      "value": 10.03,
+      "value": 10.1,
       "signal": 1,
       "note": "价>MA20，MA5>MA20"
      },
      "MACD": {
-      "value": 0.08,
+      "value": 0.094,
       "signal": 1,
       "note": "DIF>DEA多头"
      },
      "JS": {
-      "value": 0.197,
+      "value": 0.825,
       "signal": 1,
       "note": "加速线在均线上方"
      },
@@ -86,9 +86,9 @@
       "note": "未实现：鬼道线无可靠通行公式，v1不投票"
      },
      "KDJ": {
-      "value": 73.4,
+      "value": 79.8,
       "signal": 1,
-      "note": "K73 D68"
+      "note": "K80 D71"
      },
      "RSI": {
       "value": 47.8,
@@ -96,1844 +96,24 @@
       "note": "50下方"
      },
      "WR": {
-      "value": -13.6,
+      "value": -7.6,
       "signal": 0,
       "note": "超买区"
      },
      "UOS": {
-      "value": 56.4,
+      "value": 57,
       "signal": 1,
       "note": "终极波动，50上方偏强"
      },
      "MIKE": {
-      "value": 10.23,
+      "value": 10.33,
       "signal": 1,
-      "note": "初级压力10.72 支撑10.13"
+      "note": "初级压力10.93 支撑10.27"
      },
      "XS": {
-      "value": 10.12,
+      "value": 10.18,
       "signal": 1,
-      "note": "薛斯小通道 9.51–10.72"
-     },
-     "VOL": {
-      "value": 0.36,
-      "signal": 0,
-      "note": "量比0.36"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.318,
-      "signal": null,
-      "note": "ATR占股价3.1%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 15.0,
-    "atrPct": 3.1,
-    "klineDate": "2026-12-17"
-   },
-   "capm": {
-    "beta": 1.153,
-    "alphaAnnualPct": 3.07,
-    "volAnnualPct": 52.42,
-    "windowDays": 250,
-    "expectedReturnPct": 7.77
-   },
-   "debtRatio": 38.2,
-   "totalScore": 81.3,
-   "ddm": {
-    "applicable": true,
-    "trailing12mDividend": 0.95,
-    "dividendYieldPct": 9.26,
-    "discountRatePct": 7.77,
-    "values": {
-     "g0": 12.23,
-     "g2": 16.79,
-     "g4": 26.21
-    },
-    "vsPricePct": 63.6
-   },
-   "reasons": [
-    "PE 9.8，PB 1.45，估值分26.7/30",
-    "ROE 20.29%（2026年 三季报累计）",
-    "净利同比92.3%",
-    "技术偏多组：趋势、震荡、通道、量价"
-   ]
-  },
-  {
-   "code": "600595",
-   "name": "中孚实业",
-   "market": 1,
-   "industry": "工业金属",
-   "price": 4.67,
-   "changePct": 0.215,
-   "amountYi": 0.68,
-   "turnoverPct": 0.36176,
-   "peTtm": 11.675,
-   "pb": 0.967,
-   "marketCapYi": 187,
-   "roe": 16.04,
-   "grossMargin": 22.2671802271,
-   "revGrowth": 29.5216796576,
-   "profitGrowth": 147.95,
-   "eps": 0.73,
-   "missing": [],
-   "scores": {
-    "value": 27.7,
-    "quality": 19.5,
-    "growth": 18.3,
-    "tech": 13.1
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 4.63,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.048,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.086,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 72.0,
-      "signal": 1,
-      "note": "K72 D63"
-     },
-     "RSI": {
-      "value": 40.9,
-      "signal": -1,
-      "note": "50下方"
-     },
-     "WR": {
-      "value": -26.7,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 64.7,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 4.67,
-      "signal": -1,
-      "note": "初级压力4.9 支撑4.61"
-     },
-     "XS": {
-      "value": 4.65,
-      "signal": 1,
-      "note": "薛斯小通道 4.37–4.93"
-     },
-     "VOL": {
-      "value": 0.73,
-      "signal": 0,
-      "note": "量比0.73"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.143,
-      "signal": null,
-      "note": "ATR占股价3.07%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 13.1,
-    "atrPct": 3.07,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 1.167,
-    "alphaAnnualPct": -19.01,
-    "volAnnualPct": 50.43,
-    "windowDays": 250,
-    "expectedReturnPct": 7.83
-   },
-   "debtRatio": 33.1,
-   "totalScore": 78.6,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.175
-   },
-   "reasons": [
-    "PE 11.7，PB 0.97，估值分27.7/30",
-    "ROE 16.04%（2026年 三季报累计）",
-    "净利同比147.9%",
-    "技术偏多组：趋势、震荡、量价"
-   ]
-  },
-  {
-   "code": "000792",
-   "name": "盐湖股份",
-   "market": 0,
-   "industry": "农化制品",
-   "price": 24.09,
-   "changePct": -0.372,
-   "amountYi": 4.56,
-   "turnoverPct": 0.3544,
-   "peTtm": 15.04,
-   "pb": 2.519,
-   "marketCapYi": 1275,
-   "roe": 18.96,
-   "grossMargin": 72.6396123701,
-   "revGrowth": 58.3719618732,
-   "profitGrowth": 90.09,
-   "eps": 1.6895,
-   "missing": [],
-   "scores": {
-    "value": 21.5,
-    "quality": 25.0,
-    "growth": 20.0,
-    "tech": 11.2
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 22.94,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.169,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.193,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 80.4,
-      "signal": -1,
-      "note": "K80 D82"
-     },
-     "RSI": {
-      "value": 62.3,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -21.8,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 49.3,
-      "signal": -1,
-      "note": "终极波动，50下方偏弱"
-     },
-     "MIKE": {
-      "value": 24.24,
-      "signal": -1,
-      "note": "初级压力26.07 支撑23.9"
-     },
-     "XS": {
-      "value": 23.55,
-      "signal": 1,
-      "note": "薛斯小通道 22.13–24.96"
-     },
-     "VOL": {
-      "value": 0.39,
-      "signal": 0,
-      "note": "量比0.39"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.609,
-      "signal": null,
-      "note": "ATR占股价2.53%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 0,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 11.2,
-    "atrPct": 2.53,
-    "klineDate": "2026-12-17"
-   },
-   "capm": {
-    "beta": 1.073,
-    "alphaAnnualPct": 17.19,
-    "volAnnualPct": 42.54,
-    "windowDays": 250,
-    "expectedReturnPct": 7.37
-   },
-   "debtRatio": 13.5,
-   "totalScore": 77.7,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0
-   },
-   "reasons": [
-    "PE 15.0，PB 2.52，估值分21.5/30",
-    "ROE 18.96%（2026年 三季报累计）",
-    "净利同比90.1%",
-    "技术偏多组：趋势、量价"
-   ]
-  },
-  {
-   "code": "002497",
-   "name": "雅化集团",
-   "market": 0,
-   "industry": "化学制品",
-   "price": 11.85,
-   "changePct": -0.42,
-   "amountYi": 1.99,
-   "turnoverPct": 1.56758,
-   "peTtm": 21.425,
-   "pb": 1.095,
-   "marketCapYi": 137,
-   "roe": 13.01,
-   "grossMargin": 29.3766372974,
-   "revGrowth": 77.1511999419,
-   "profitGrowth": 346.01,
-   "eps": 1.3029,
-   "missing": [],
-   "scores": {
-    "value": 24.7,
-    "quality": 18.9,
-    "growth": 20.0,
-    "tech": 15.0
-   },
-   "riskDeduction": 1.0,
-   "riskNotes": [
-    "Beta 1.216，波动高于大盘"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 11.58,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.125,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.969,
-      "signal": 1,
-      "note": "加速线在均线上方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 46.6,
-      "signal": 1,
-      "note": "K47 D39"
-     },
-     "RSI": {
-      "value": 48.7,
-      "signal": -1,
-      "note": "50下方"
-     },
-     "WR": {
-      "value": -47.7,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 62.9,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 11.86,
-      "signal": 1,
-      "note": "初级压力12.81 支撑10.76"
-     },
-     "XS": {
-      "value": 11.7,
-      "signal": 1,
-      "note": "薛斯小通道 11.0–12.4"
-     },
-     "VOL": {
-      "value": 1.42,
-      "signal": 0,
-      "note": "量比1.42"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.511,
-      "signal": null,
-      "note": "ATR占股价4.3%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 15.0,
-    "atrPct": 4.3,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 1.216,
-    "alphaAnnualPct": -27.44,
-    "volAnnualPct": 54.77,
-    "windowDays": 250,
-    "expectedReturnPct": 8.08
-   },
-   "debtRatio": 30.0,
-   "totalScore": 77.6,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.06
-   },
-   "reasons": [
-    "PE 21.4，PB 1.09，估值分24.7/30",
-    "ROE 13.01%（2026年 三季报累计）",
-    "净利同比346.0%",
-    "技术偏多组：趋势、震荡、通道、量价"
-   ]
-  },
-  {
-   "code": "002648",
-   "name": "卫星化学",
-   "market": 0,
-   "industry": "化学制品",
-   "price": 25.65,
-   "changePct": 0.746,
-   "amountYi": 1.14,
-   "turnoverPct": 0.13251,
-   "peTtm": 16.234,
-   "pb": 2.119,
-   "marketCapYi": 864,
-   "roe": 24.45,
-   "grossMargin": 27.9902418628,
-   "revGrowth": 33.4850567495,
-   "profitGrowth": 141.24,
-   "eps": 2.69,
-   "missing": [],
-   "scores": {
-    "value": 22.5,
-    "quality": 20.6,
-    "growth": 18.9,
-    "tech": 15.0
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 24.36,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.204,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": -0.063,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 78.5,
-      "signal": -1,
-      "note": "K78 D81"
-     },
-     "RSI": {
-      "value": 61.0,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -17.0,
-      "signal": 0,
-      "note": "超买区"
-     },
-     "UOS": {
-      "value": 65.8,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 25.43,
-      "signal": 1,
-      "note": "初级压力27.06 支撑24.87"
-     },
-     "XS": {
-      "value": 25.06,
-      "signal": 1,
-      "note": "薛斯小通道 23.56–26.57"
-     },
-     "VOL": {
-      "value": 0.52,
-      "signal": 0,
-      "note": "量比0.52"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.683,
-      "signal": null,
-      "note": "ATR占股价2.68%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 15.0,
-    "atrPct": 2.68,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 0.373,
-    "alphaAnnualPct": 56.22,
-    "volAnnualPct": 43.9,
-    "windowDays": 250,
-    "expectedReturnPct": 3.87
-   },
-   "debtRatio": 50.1,
-   "totalScore": 77.0,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.5
-   },
-   "reasons": [
-    "PE 16.2，PB 2.12，估值分22.5/30",
-    "ROE 24.45%（2026年 三季报累计）",
-    "净利同比141.2%",
-    "技术偏多组：趋势、震荡、通道、量价"
-   ]
-  },
-  {
-   "code": "600989",
-   "name": "宝丰能源",
-   "market": 1,
-   "industry": "化学原料",
-   "price": 20.95,
-   "changePct": 0.431,
-   "amountYi": 1.62,
-   "turnoverPct": 0.10488,
-   "peTtm": 13.429,
-   "pb": 2.708,
-   "marketCapYi": 1536,
-   "roe": 27.08,
-   "grossMargin": 42.8323293167,
-   "revGrowth": 32.4743880225,
-   "profitGrowth": 59.97,
-   "eps": 1.97,
-   "missing": [],
-   "scores": {
-    "value": 21.3,
-    "quality": 23.6,
-    "growth": 18.7,
-    "tech": 13.1
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 20.54,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.11,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": -0.422,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 64.5,
-      "signal": -1,
-      "note": "K65 D74"
-     },
-     "RSI": {
-      "value": 49.2,
-      "signal": -1,
-      "note": "50下方"
-     },
-     "WR": {
-      "value": -22.6,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 62.5,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 20.83,
-      "signal": 1,
-      "note": "初级压力21.38 支撑20.27"
-     },
-     "XS": {
-      "value": 20.86,
-      "signal": 1,
-      "note": "薛斯小通道 19.6–22.11"
-     },
-     "VOL": {
-      "value": 0.73,
-      "signal": 0,
-      "note": "量比0.73"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.576,
-      "signal": null,
-      "note": "ATR占股价2.76%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 0,
-     "通道": 1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 13.1,
-    "atrPct": 2.76,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 0.147,
-    "alphaAnnualPct": 21.71,
-    "volAnnualPct": 44.02,
-    "windowDays": 250,
-    "expectedReturnPct": 2.73
-   },
-   "debtRatio": 41.8,
-   "totalScore": 76.7,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.84
-   },
-   "reasons": [
-    "PE 13.4，PB 2.71，估值分21.3/30",
-    "ROE 27.08%（2026年 三季报累计）",
-    "净利同比60.0%",
-    "技术偏多组：趋势、通道、量价"
-   ]
-  },
-  {
-   "code": "000833",
-   "name": "粤桂股份",
-   "market": 0,
-   "industry": "综合Ⅱ",
-   "price": 15.01,
-   "changePct": -0.464,
-   "amountYi": 0.53,
-   "turnoverPct": 0.77056,
-   "peTtm": 25.084,
-   "pb": 2.194,
-   "marketCapYi": 128,
-   "roe": 25.49,
-   "grossMargin": 44.1522784847,
-   "revGrowth": 83.9648965384,
-   "profitGrowth": 161.53,
-   "eps": 1.4367,
-   "missing": [],
-   "scores": {
-    "value": 19.8,
-    "quality": 23.8,
-    "growth": 20.0,
-    "tech": 13.1
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 14.81,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.178,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.447,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 73.1,
-      "signal": 1,
-      "note": "K73 D68"
-     },
-     "RSI": {
-      "value": 45.0,
-      "signal": -1,
-      "note": "50下方"
-     },
-     "WR": {
-      "value": -20.4,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 62.1,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 15.09,
-      "signal": -1,
-      "note": "初级压力15.88 支撑14.77"
-     },
-     "XS": {
-      "value": 15.02,
-      "signal": 1,
-      "note": "薛斯小通道 14.12–15.93"
-     },
-     "VOL": {
-      "value": 0.73,
-      "signal": 0,
-      "note": "量比0.73"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.515,
-      "signal": null,
-      "note": "ATR占股价3.42%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 13.1,
-    "atrPct": 3.42,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 0.636,
-    "alphaAnnualPct": -2.47,
-    "volAnnualPct": 57.47,
-    "windowDays": 250,
-    "expectedReturnPct": 5.18
-   },
-   "debtRatio": 36.0,
-   "totalScore": 76.7,
-   "ddm": {
-    "applicable": true,
-    "trailing12mDividend": 0.18,
-    "dividendYieldPct": 1.2,
-    "discountRatePct": 5.18,
-    "values": {
-     "g0": 3.47,
-     "g2": 5.77,
-     "g4": 15.86
-    },
-    "vsPricePct": -61.6
-   },
-   "reasons": [
-    "PE 25.1，PB 2.19，估值分19.8/30",
-    "ROE 25.49%（2026年 三季报累计）",
-    "净利同比161.5%",
-    "技术偏多组：趋势、震荡、量价"
-   ]
-  },
-  {
-   "code": "600499",
-   "name": "科达制造",
-   "market": 1,
-   "industry": "专用设备",
-   "price": 13.37,
-   "changePct": -2.764,
-   "amountYi": 1.87,
-   "turnoverPct": 0.72488,
-   "peTtm": 19.21,
-   "pb": 1.852,
-   "marketCapYi": 256,
-   "roe": 14.41,
-   "grossMargin": 31.3521968302,
-   "revGrowth": 25.5544909095,
-   "profitGrowth": 66.3,
-   "eps": 1.0,
-   "missing": [],
-   "scores": {
-    "value": 22.6,
-    "quality": 20.7,
-    "growth": 17.6,
-    "tech": 15.0
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 12.75,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.069,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 1.236,
-      "signal": 1,
-      "note": "加速线在均线上方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 87.8,
-      "signal": 0,
-      "note": "K88 D83 超买"
-     },
-     "RSI": {
-      "value": 69.3,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -2.6,
-      "signal": 0,
-      "note": "超买区"
-     },
-     "UOS": {
-      "value": 58.7,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 13.65,
-      "signal": 1,
-      "note": "初级压力15.01 支撑13.5"
-     },
-     "XS": {
-      "value": 13.12,
-      "signal": 1,
-      "note": "薛斯小通道 12.33–13.91"
-     },
-     "VOL": {
-      "value": 0.86,
-      "signal": 0,
-      "note": "量比0.86"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.444,
-      "signal": null,
-      "note": "ATR占股价3.23%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 15.0,
-    "atrPct": 3.23,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 1.055,
-    "alphaAnnualPct": 24.74,
-    "volAnnualPct": 50.39,
-    "windowDays": 250,
-    "expectedReturnPct": 7.28
-   },
-   "debtRatio": 47.0,
-   "totalScore": 75.9,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.3
-   },
-   "reasons": [
-    "PE 19.2，PB 1.85，估值分22.6/30",
-    "ROE 14.41%（2026年 三季报累计）",
-    "净利同比66.3%",
-    "技术偏多组：趋势、震荡、通道、量价"
-   ]
-  },
-  {
-   "code": "600428",
-   "name": "中远海特",
-   "market": 1,
-   "industry": "航运港口",
-   "price": 11.87,
-   "changePct": -1.166,
-   "amountYi": 0.88,
-   "turnoverPct": 0.26816,
-   "peTtm": 17.303,
-   "pb": 1.796,
-   "marketCapYi": 326,
-   "roe": 14.85,
-   "grossMargin": 25.7787318386,
-   "revGrowth": 36.2691544568,
-   "profitGrowth": 96.91,
-   "eps": 0.954,
-   "missing": [],
-   "scores": {
-    "value": 23.3,
-    "quality": 20.0,
-    "growth": 19.4,
-    "tech": 13.1
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 11.57,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.041,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.1,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 77.6,
-      "signal": -1,
-      "note": "K78 D78"
-     },
-     "RSI": {
-      "value": 60.0,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -19.9,
-      "signal": 0,
-      "note": "超买区"
-     },
-     "UOS": {
-      "value": 57.5,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 12.06,
-      "signal": -1,
-      "note": "初级压力13.01 支撑11.8"
-     },
-     "XS": {
-      "value": 11.79,
-      "signal": 1,
-      "note": "薛斯小通道 11.08–12.5"
-     },
-     "VOL": {
-      "value": 0.65,
-      "signal": 0,
-      "note": "量比0.65"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.417,
-      "signal": null,
-      "note": "ATR占股价3.48%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 13.1,
-    "atrPct": 3.48,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 0.378,
-    "alphaAnnualPct": 62.83,
-    "volAnnualPct": 43.16,
-    "windowDays": 250,
-    "expectedReturnPct": 3.89
-   },
-   "debtRatio": 54.9,
-   "totalScore": 75.8,
-   "ddm": {
-    "applicable": false,
-    "reason": "CAPM期望收益过低，DDM分母不稳定，不适用",
-    "trailing12mDividend": 0.325
-   },
-   "reasons": [
-    "PE 17.3，PB 1.80，估值分23.3/30",
-    "ROE 14.85%（2026年 三季报累计）",
-    "净利同比96.9%",
-    "技术偏多组：趋势、震荡、量价"
-   ]
-  },
-  {
-   "code": "000893",
-   "name": "亚钾国际",
-   "market": 0,
-   "industry": "农化制品",
-   "price": 32.87,
-   "changePct": 1.576,
-   "amountYi": 1.18,
-   "turnoverPct": 0.44349,
-   "peTtm": 17.953,
-   "pb": 2.012,
-   "marketCapYi": 304,
-   "roe": 12.9,
-   "grossMargin": 59.9212914864,
-   "revGrowth": 41.4600474518,
-   "profitGrowth": 34.71,
-   "eps": 2.0099,
-   "missing": [],
-   "scores": {
-    "value": 22.4,
-    "quality": 22.9,
-    "growth": 17.2,
-    "tech": 13.1
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 31.16,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.472,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": -0.062,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 74.9,
-      "signal": -1,
-      "note": "K75 D77"
-     },
-     "RSI": {
-      "value": 51.1,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -32.8,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 59.5,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 32.65,
-      "signal": -1,
-      "note": "初级压力35.57 支撑31.23"
-     },
-     "XS": {
-      "value": 32.07,
-      "signal": 1,
-      "note": "薛斯小通道 30.15–34.0"
-     },
-     "VOL": {
-      "value": 1.12,
-      "signal": 0,
-      "note": "量比1.12"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 1.31,
-      "signal": null,
-      "note": "ATR占股价4.05%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 13.1,
-    "atrPct": 4.05,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 0.729,
-    "alphaAnnualPct": -15.21,
-    "volAnnualPct": 50.59,
-    "windowDays": 250,
-    "expectedReturnPct": 5.65
-   },
-   "debtRatio": 26.9,
-   "totalScore": 75.6,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.11
-   },
-   "reasons": [
-    "PE 18.0，PB 2.01，估值分22.4/30",
-    "ROE 12.9%（2026年 三季报累计）",
-    "净利同比34.7%",
-    "技术偏多组：趋势、震荡、量价"
-   ]
-  },
-  {
-   "code": "002192",
-   "name": "融捷股份",
-   "market": 0,
-   "industry": "能源金属",
-   "price": 44.48,
-   "changePct": -0.045,
-   "amountYi": 4.54,
-   "turnoverPct": 3.87936,
-   "peTtm": 41.431,
-   "pb": 2.311,
-   "marketCapYi": 115,
-   "roe": 34.26,
-   "grossMargin": 77.1844466739,
-   "revGrowth": 378.5835834721,
-   "profitGrowth": 925.78,
-   "eps": 5.6739,
-   "missing": [],
-   "scores": {
-    "value": 16.6,
-    "quality": 25.0,
-    "growth": 20.0,
-    "tech": 15.0
-   },
-   "riskDeduction": 1.0,
-   "riskNotes": [
-    "Beta 1.419，波动高于大盘"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 42.22,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.547,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 1.328,
-      "signal": 1,
-      "note": "加速线在均线上方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 61.0,
-      "signal": 1,
-      "note": "K61 D52"
-     },
-     "RSI": {
-      "value": 51.6,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -16.2,
-      "signal": 0,
-      "note": "超买区"
-     },
-     "UOS": {
-      "value": 63.7,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 44.27,
-      "signal": 1,
-      "note": "初级压力48.17 支撑42.86"
-     },
-     "XS": {
-      "value": 43.25,
-      "signal": 1,
-      "note": "薛斯小通道 40.66–45.85"
-     },
-     "VOL": {
-      "value": 2.24,
-      "signal": 1,
-      "note": "量比2.24"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 2.118,
-      "signal": null,
-      "note": "ATR占股价4.76%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 15.0,
-    "atrPct": 4.76,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 1.419,
-    "alphaAnnualPct": 28.06,
-    "volAnnualPct": 63.76,
-    "windowDays": 250,
-    "expectedReturnPct": 9.09
-   },
-   "debtRatio": 22.0,
-   "totalScore": 75.6,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.22
-   },
-   "reasons": [
-    "PE 41.4，PB 2.31，估值分16.6/30",
-    "ROE 34.26%（2026年 三季报累计）",
-    "净利同比925.8%",
-    "技术偏多组：趋势、震荡、通道、量价"
-   ]
-  },
-  {
-   "code": "002558",
-   "name": "巨人网络",
-   "market": 0,
-   "industry": "游戏Ⅱ",
-   "price": 18.9,
-   "changePct": -0.264,
-   "amountYi": 2.01,
-   "turnoverPct": 0.55645,
-   "peTtm": 20.106,
-   "pb": 2.273,
-   "marketCapYi": 359,
-   "roe": 17.63,
-   "grossMargin": 95.3786305958,
-   "revGrowth": 98.4497161765,
-   "profitGrowth": 103.73,
-   "eps": 1.53,
-   "missing": [],
-   "scores": {
-    "value": 20.9,
-    "quality": 25.0,
-    "growth": 20.0,
-    "tech": 9.4
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 18.66,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.181,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.3,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 49.2,
-      "signal": -1,
-      "note": "K49 D57"
-     },
-     "RSI": {
-      "value": 46.9,
-      "signal": -1,
-      "note": "50下方"
-     },
-     "WR": {
-      "value": -53.5,
-      "signal": -1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 50.3,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 18.93,
-      "signal": 1,
-      "note": "初级压力19.79 支撑17.24"
-     },
-     "XS": {
-      "value": 19.12,
-      "signal": -1,
-      "note": "薛斯小通道 17.97–20.27"
-     },
-     "VOL": {
-      "value": 0.56,
-      "signal": 0,
-      "note": "量比0.56"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.778,
-      "signal": null,
-      "note": "ATR占股价4.1%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": -1,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 9.4,
-    "atrPct": 4.1,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 1.122,
-    "alphaAnnualPct": -48.27,
-    "volAnnualPct": 50.67,
-    "windowDays": 250,
-    "expectedReturnPct": 7.61
-   },
-   "debtRatio": 19.1,
-   "totalScore": 75.3,
-   "ddm": {
-    "applicable": true,
-    "trailing12mDividend": 0.99,
-    "dividendYieldPct": 5.24,
-    "discountRatePct": 7.61,
-    "values": {
-     "g0": 13.01,
-     "g2": 18.0,
-     "g4": 28.52
-    },
-    "vsPricePct": -4.8
-   },
-   "reasons": [
-    "PE 20.1，PB 2.27，估值分20.9/30",
-    "ROE 17.63%（2026年 三季报累计）",
-    "净利同比103.7%",
-    "技术偏多组：趋势、量价"
-   ]
-  },
-  {
-   "code": "002582",
-   "name": "好想你",
-   "market": 0,
-   "industry": "休闲食品",
-   "price": 9.67,
-   "changePct": -0.103,
-   "amountYi": 0.39,
-   "turnoverPct": 1.176,
-   "peTtm": 4.835,
-   "pb": 0.881,
-   "marketCapYi": 43,
-   "roe": 26.14,
-   "grossMargin": 32.854704617,
-   "revGrowth": -3.5252681708,
-   "profitGrowth": 24939.49,
-   "eps": 2.7072,
-   "missing": [],
-   "scores": {
-    "value": 29.1,
-    "quality": 21.6,
-    "growth": 12.7,
-    "tech": 11.2
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 9.6,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.033,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.23,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 67.6,
-      "signal": -1,
-      "note": "K68 D72"
-     },
-     "RSI": {
-      "value": 50.3,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -36.1,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 57.5,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 9.7,
-      "signal": -1,
-      "note": "初级压力10.15 支撑9.29"
-     },
-     "XS": {
-      "value": 9.79,
-      "signal": -1,
-      "note": "薛斯小通道 9.21–10.38"
-     },
-     "VOL": {
-      "value": 0.55,
-      "signal": 0,
-      "note": "量比0.55"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.342,
-      "signal": null,
-      "note": "ATR占股价3.54%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": -1,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 11.2,
-    "atrPct": 3.54,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 0.697,
-    "alphaAnnualPct": 16.19,
-    "volAnnualPct": 48.84,
-    "windowDays": 250,
-    "expectedReturnPct": 5.49
-   },
-   "debtRatio": 33.8,
-   "totalScore": 74.6,
-   "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.6
-   },
-   "reasons": [
-    "PE 4.8，PB 0.88，估值分29.1/30",
-    "ROE 26.14%（2026年 三季报累计）",
-    "净利同比24939.5%",
-    "技术偏多组：趋势、震荡、量价"
-   ]
-  },
-  {
-   "code": "002517",
-   "name": "恺英网络",
-   "market": 0,
-   "industry": "游戏Ⅱ",
-   "price": 14.97,
-   "changePct": -0.266,
-   "amountYi": 1.08,
-   "turnoverPct": 0.38123,
-   "peTtm": 16.82,
-   "pb": 2.878,
-   "marketCapYi": 320,
-   "roe": 19.69,
-   "grossMargin": 76.7022596865,
-   "revGrowth": 78.1075297611,
-   "profitGrowth": 30.69,
-   "eps": 0.98,
-   "missing": [],
-   "scores": {
-    "value": 19.7,
-    "quality": 25.0,
-    "growth": 16.7,
-    "tech": 13.1
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 14.35,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.171,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.548,
-      "signal": -1,
-      "note": "加速线在均线下方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 67.4,
-      "signal": -1,
-      "note": "K67 D76"
-     },
-     "RSI": {
-      "value": 51.2,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -31.9,
-      "signal": 1,
-      "note": "中性区"
-     },
-     "UOS": {
-      "value": 59.4,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 15.04,
-      "signal": -1,
-      "note": "初级压力16.07 支撑14.09"
-     },
-     "XS": {
-      "value": 14.92,
-      "signal": 1,
-      "note": "薛斯小通道 14.02–15.81"
-     },
-     "VOL": {
-      "value": 0.61,
-      "signal": 0,
-      "note": "量比0.61"
-     },
-     "OBV": {
-      "value": null,
-      "signal": 1,
-      "note": "OBV在20日均线上方"
-     },
-     "ATR": {
-      "value": 0.582,
-      "signal": null,
-      "note": "ATR占股价3.88%，止损参考约2×ATR"
-     }
-    },
-    "groupVotes": {
-     "趋势": 1,
-     "震荡": 1,
-     "通道": 0,
-     "量价": 1,
-     "波动": null
-    },
-    "techScore": 13.1,
-    "atrPct": 3.88,
-    "klineDate": "2026-12-16"
-   },
-   "capm": {
-    "beta": 1.149,
-    "alphaAnnualPct": -14.29,
-    "volAnnualPct": 47.44,
-    "windowDays": 250,
-    "expectedReturnPct": 7.75
-   },
-   "debtRatio": 28.5,
-   "totalScore": 74.5,
-   "ddm": {
-    "applicable": true,
-    "trailing12mDividend": 0.2,
-    "dividendYieldPct": 1.34,
-    "discountRatePct": 7.75,
-    "values": {
-     "g0": 2.58,
-     "g2": 3.55,
-     "g4": 5.55
-    },
-    "vsPricePct": -76.3
-   },
-   "reasons": [
-    "PE 16.8，PB 2.88，估值分19.7/30",
-    "ROE 19.69%（2026年 三季报累计）",
-    "净利同比30.7%",
-    "技术偏多组：趋势、震荡、量价"
-   ]
-  },
-  {
-   "code": "002841",
-   "name": "视源股份",
-   "market": 0,
-   "industry": "消费电子",
-   "price": 44.04,
-   "changePct": 1.921,
-   "amountYi": 1.22,
-   "turnoverPct": 0.53003,
-   "peTtm": 29.757,
-   "pb": 2.052,
-   "marketCapYi": 308,
-   "roe": 17.37,
-   "grossMargin": 24.1248336187,
-   "revGrowth": 39.6145373642,
-   "profitGrowth": 185.63,
-   "eps": 3.6,
-   "missing": [],
-   "scores": {
-    "value": 19.4,
-    "quality": 19.8,
-    "growth": 19.9,
-    "tech": 15.0
-   },
-   "riskDeduction": 0.0,
-   "riskNotes": [
-    "暂无实测风险信号，仍需看公告与业绩预告"
-   ],
-   "tech": {
-    "indicators": {
-     "MA": {
-      "value": 40.46,
-      "signal": 1,
-      "note": "价>MA20，MA5>MA20"
-     },
-     "MACD": {
-      "value": 0.464,
-      "signal": 1,
-      "note": "DIF>DEA多头"
-     },
-     "JS": {
-      "value": 0.89,
-      "signal": 1,
-      "note": "加速线在均线上方"
-     },
-     "GDX": {
-      "value": null,
-      "signal": null,
-      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
-     },
-     "KDJ": {
-      "value": 84.2,
-      "signal": 1,
-      "note": "K84 D80"
-     },
-     "RSI": {
-      "value": 59.3,
-      "signal": 1,
-      "note": "50上方"
-     },
-     "WR": {
-      "value": -5.9,
-      "signal": 0,
-      "note": "超买区"
-     },
-     "UOS": {
-      "value": 59.5,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
-     },
-     "MIKE": {
-      "value": 43.1,
-      "signal": 1,
-      "note": "初级压力46.62 支撑42.62"
-     },
-     "XS": {
-      "value": 41.59,
-      "signal": 1,
-      "note": "薛斯小通道 39.1–44.09"
+      "note": "薛斯小通道 9.57–10.79"
      },
      "VOL": {
       "value": 0.99,
@@ -1946,9 +126,9 @@
       "note": "OBV在20日均线上方"
      },
      "ATR": {
-      "value": 1.525,
+      "value": 0.307,
       "signal": null,
-      "note": "ATR占股价3.53%，止损参考约2×ATR"
+      "note": "ATR占股价2.96%，止损参考约2×ATR"
      }
     },
     "groupVotes": {
@@ -1958,82 +138,82 @@
      "量价": 1,
      "波动": null
     },
-    "techScore": 15.0,
-    "atrPct": 3.53,
-    "klineDate": "2026-12-16"
+    "techScore": 15,
+    "atrPct": 2.96,
+    "klineDate": "2026-12-18"
    },
    "capm": {
-    "beta": 1.084,
-    "alphaAnnualPct": 33.08,
-    "volAnnualPct": 41.67,
+    "beta": 1.087,
+    "alphaAnnualPct": -4.41,
+    "volAnnualPct": 50.23,
     "windowDays": 250,
-    "expectedReturnPct": 7.42
+    "expectedReturnPct": 7.43
    },
-   "debtRatio": 49.0,
-   "totalScore": 74.1,
+   "debtRatio": 38.1742148431,
+   "totalScore": 80.8,
    "ddm": {
     "applicable": true,
-    "trailing12mDividend": 1.22,
-    "dividendYieldPct": 2.77,
-    "discountRatePct": 7.42,
+    "trailing12mDividend": 0.95,
+    "dividendYieldPct": 9.18,
+    "discountRatePct": 7.43,
     "values": {
-     "g0": 16.44,
-     "g2": 22.96,
-     "g4": 37.1
+     "g0": 12.79,
+     "g2": 17.85,
+     "g4": 28.8
     },
-    "vsPricePct": -47.9
+    "vsPricePct": 72.5
    },
    "reasons": [
-    "PE 29.8，PB 2.05，估值分19.4/30",
-    "ROE 17.37%（2026年 三季报累计）",
-    "净利同比185.6%",
+    "PE-TTM 6.1，PB 1.53，估值分26.2/30",
+    "ROE 20.29%（2026年 三季报累计）",
+    "净利同比92.3%",
     "技术偏多组：趋势、震荡、通道、量价"
    ]
   },
   {
-   "code": "002083",
-   "name": "孚日股份",
+   "code": "000833",
+   "name": "粤桂股份",
    "market": 0,
-   "industry": "纺织制造",
-   "price": 8.0,
-   "changePct": 0.251,
-   "amountYi": 0.32,
-   "turnoverPct": 0.41735,
-   "peTtm": 17.021,
-   "pb": 1.445,
-   "marketCapYi": 76,
-   "roe": 13.96,
-   "grossMargin": 27.0690304429,
-   "revGrowth": 23.8153751126,
-   "profitGrowth": 135.07,
-   "eps": 0.73,
+   "industry": "综合Ⅱ",
+   "price": 15.12,
+   "changePct": 0.93,
+   "amountYi": 2.13,
+   "turnoverPct": 3.09,
+   "peTtm": 10.8,
+   "pb": 2.21,
+   "marketCapYi": 129,
+   "roe": 25.49,
+   "grossMargin": 44.1522784847,
+   "revGrowth": 83.9648965384,
+   "profitGrowth": 161.53,
+   "eps": 1.4367,
    "missing": [],
    "scores": {
-    "value": 24.7,
-    "quality": 19.4,
-    "growth": 17.3,
+    "value": 22.6,
+    "quality": 23.8,
+    "growth": 20,
     "tech": 13.1
    },
-   "riskDeduction": 1.0,
+   "riskDeduction": 0,
    "riskNotes": [
-    "Beta 1.333，波动高于大盘"
+    "暂无实测风险信号，仍需看公告与业绩预告"
    ],
    "tech": {
     "indicators": {
      "MA": {
-      "value": 7.73,
+      "value": 14.82,
       "signal": 1,
       "note": "价>MA20，MA5>MA20"
      },
      "MACD": {
-      "value": 0.093,
+      "value": 0.158,
       "signal": 1,
       "note": "DIF>DEA多头"
      },
      "JS": {
-      "value": 0.727,
-      "signal": 1,
-      "note": "加速线在均线上方"
+      "value": 0,
+      "signal": -1,
+      "note": "加速线在均线下方"
      },
      "GDX": {
       "value": null,
@@ -2041,39 +221,39 @@
       "note": "未实现：鬼道线无可靠通行公式，v1不投票"
      },
      "KDJ": {
-      "value": 83.2,
+      "value": 73.6,
       "signal": 1,
-      "note": "K83 D76"
+      "note": "K74 D70"
      },
      "RSI": {
-      "value": 48.9,
+      "value": 46,
       "signal": -1,
       "note": "50下方"
      },
      "WR": {
-      "value": -11.6,
-      "signal": 0,
-      "note": "超买区"
+      "value": -27,
+      "signal": 1,
+      "note": "中性区"
      },
      "UOS": {
-      "value": 66.3,
+      "value": 52.5,
       "signal": 1,
       "note": "终极波动，50上方偏强"
      },
      "MIKE": {
-      "value": 7.99,
+      "value": 15.15,
       "signal": -1,
-      "note": "初级压力8.53 支撑7.88"
+      "note": "初级压力16 支撑14.89"
      },
      "XS": {
-      "value": 7.87,
+      "value": 15.01,
       "signal": 1,
-      "note": "薛斯小通道 7.4–8.34"
+      "note": "薛斯小通道 14.11–15.91"
      },
      "VOL": {
-      "value": 0.88,
+      "value": 1.24,
       "signal": 0,
-      "note": "量比0.88"
+      "note": "量比1.24"
      },
      "OBV": {
       "value": null,
@@ -2081,9 +261,9 @@
       "note": "OBV在20日均线上方"
      },
      "ATR": {
-      "value": 0.252,
+      "value": 0.487,
       "signal": null,
-      "note": "ATR占股价3.16%，止损参考约2×ATR"
+      "note": "ATR占股价3.22%，止损参考约2×ATR"
      }
     },
     "groupVotes": {
@@ -2094,62 +274,1491 @@
      "波动": null
     },
     "techScore": 13.1,
-    "atrPct": 3.16,
-    "klineDate": "2026-12-16"
+    "atrPct": 3.22,
+    "klineDate": "2026-12-18"
    },
    "capm": {
-    "beta": 1.333,
-    "alphaAnnualPct": 17.79,
-    "volAnnualPct": 59.38,
+    "beta": 0.62,
+    "alphaAnnualPct": -7.16,
+    "volAnnualPct": 57.38,
     "windowDays": 250,
-    "expectedReturnPct": 8.66
+    "expectedReturnPct": 5.1
    },
-   "debtRatio": 40.4,
-   "totalScore": 73.5,
+   "debtRatio": 36.0486090251,
+   "totalScore": 79.5,
    "ddm": {
-    "applicable": false,
-    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.3
+    "applicable": true,
+    "trailing12mDividend": 0.18,
+    "dividendYieldPct": 1.19,
+    "discountRatePct": 5.1,
+    "values": {
+     "g0": 3.53,
+     "g2": 5.92,
+     "g4": 17.02
+    },
+    "vsPricePct": -60.8
    },
    "reasons": [
-    "PE 17.0，PB 1.45，估值分24.7/30",
-    "ROE 13.96%（2026年 三季报累计）",
-    "净利同比135.1%",
+    "PE-TTM 10.8，PB 2.21，估值分22.6/30",
+    "ROE 25.49%（2026年 三季报累计）",
+    "净利同比161.5%",
     "技术偏多组：趋势、震荡、量价"
    ]
   },
   {
-   "code": "002448",
-   "name": "中原内配",
+   "code": "000933",
+   "name": "神火股份",
    "market": 0,
-   "industry": "汽车零部件",
-   "price": 9.68,
-   "changePct": 0.519,
-   "amountYi": 0.3,
-   "turnoverPct": 0.53961,
-   "peTtm": 13.829,
-   "pb": 1.446,
-   "marketCapYi": 59,
-   "roe": 12.08,
-   "grossMargin": 27.5516177192,
-   "revGrowth": 26.9643159987,
-   "profitGrowth": 46.91,
-   "eps": 0.81,
+   "industry": "工业金属",
+   "price": 21.49,
+   "changePct": 0.05,
+   "amountYi": 3.66,
+   "turnoverPct": 0.76,
+   "peTtm": 6.04,
+   "pb": 1.59,
+   "marketCapYi": 483,
+   "roe": 27.42,
+   "grossMargin": 37.1499159716,
+   "revGrowth": 22.0321497542,
+   "profitGrowth": 114.54,
+   "eps": 3.383,
    "missing": [],
    "scores": {
-    "value": 25.6,
-    "quality": 17.6,
-    "growth": 16.3,
-    "tech": 15.0
+    "value": 25.9,
+    "quality": 22.4,
+    "growth": 17,
+    "tech": 13.1
    },
-   "riskDeduction": 1.0,
+   "riskDeduction": 0,
    "riskNotes": [
-    "Beta 1.464，波动高于大盘"
+    "暂无实测风险信号，仍需看公告与业绩预告"
    ],
    "tech": {
     "indicators": {
      "MA": {
-      "value": 9.25,
+      "value": 21.42,
+      "signal": -1,
+      "note": "价>MA20，MA5<MA20"
+     },
+     "MACD": {
+      "value": 0.157,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.654,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 73.1,
+      "signal": 1,
+      "note": "K73 D61"
+     },
+     "RSI": {
+      "value": 41.9,
+      "signal": -1,
+      "note": "50下方"
+     },
+     "WR": {
+      "value": -29.2,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 55.9,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 21.51,
+      "signal": -1,
+      "note": "初级压力22.67 支撑21.06"
+     },
+     "XS": {
+      "value": 21.37,
+      "signal": 1,
+      "note": "薛斯小通道 20.08–22.65"
+     },
+     "VOL": {
+      "value": 0.55,
+      "signal": 0,
+      "note": "量比0.55"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.62,
+      "signal": null,
+      "note": "ATR占股价2.89%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 0,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 13.1,
+    "atrPct": 2.89,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.917,
+    "alphaAnnualPct": -1.5,
+    "volAnnualPct": 45.7,
+    "windowDays": 250,
+    "expectedReturnPct": 6.59
+   },
+   "debtRatio": 40.7883468502,
+   "totalScore": 78.4,
+   "ddm": {
+    "applicable": true,
+    "trailing12mDividend": 0.8,
+    "dividendYieldPct": 3.72,
+    "discountRatePct": 6.59,
+    "values": {
+     "g0": 12.14,
+     "g2": 17.78,
+     "g4": 32.12
+    },
+    "vsPricePct": -17.3
+   },
+   "reasons": [
+    "PE-TTM 6.0，PB 1.59，估值分25.9/30",
+    "ROE 27.42%（2026年 三季报累计）",
+    "净利同比114.5%",
+    "技术偏多组：趋势、震荡、量价"
+   ]
+  },
+  {
+   "code": "002192",
+   "name": "融捷股份",
+   "market": 0,
+   "industry": "能源金属",
+   "price": 43.8,
+   "changePct": -1.31,
+   "amountYi": 4.73,
+   "turnoverPct": 4.1,
+   "peTtm": 7.07,
+   "pb": 2.28,
+   "marketCapYi": 114,
+   "roe": 34.26,
+   "grossMargin": 77.1844466739,
+   "revGrowth": 378.5835834721,
+   "profitGrowth": 925.78,
+   "eps": 5.6739,
+   "missing": [],
+   "scores": {
+    "value": 23,
+    "quality": 25,
+    "growth": 20,
+    "tech": 11.3
+   },
+   "riskDeduction": 1,
+   "riskNotes": [
+    "Beta 1.418，波动高于大盘"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 42.42,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.558,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.842,
+      "signal": -1,
+      "note": "加速线在均线下方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 63.4,
+      "signal": 1,
+      "note": "K63 D58"
+     },
+     "RSI": {
+      "value": 49.1,
+      "signal": -1,
+      "note": "50下方"
+     },
+     "WR": {
+      "value": -38,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 47.9,
+      "signal": -1,
+      "note": "终极波动，50下方偏弱"
+     },
+     "MIKE": {
+      "value": 44.35,
+      "signal": -1,
+      "note": "初级压力48.34 支撑42.79"
+     },
+     "XS": {
+      "value": 43.48,
+      "signal": 1,
+      "note": "薛斯小通道 40.87–46.09"
+     },
+     "VOL": {
+      "value": 0.93,
+      "signal": 0,
+      "note": "量比0.93"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 2.084,
+      "signal": null,
+      "note": "ATR占股价4.76%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 0,
+     "通道": 0,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 11.3,
+    "atrPct": 4.76,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.418,
+    "alphaAnnualPct": 26.08,
+    "volAnnualPct": 63.7,
+    "windowDays": 250,
+    "expectedReturnPct": 9.09
+   },
+   "debtRatio": 21.9667831905,
+   "totalScore": 78.3,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.22
+   },
+   "reasons": [
+    "PE-TTM 7.1，PB 2.28，估值分23/30",
+    "ROE 34.26%（2026年 三季报累计）",
+    "净利同比925.8%",
+    "技术偏多组：趋势、量价"
+   ]
+  },
+  {
+   "code": "600989",
+   "name": "宝丰能源",
+   "market": 1,
+   "industry": "化学原料",
+   "price": 21.49,
+   "changePct": 2.63,
+   "amountYi": 7.7,
+   "turnoverPct": 0.49,
+   "peTtm": 9.43,
+   "pb": 2.78,
+   "marketCapYi": 1576,
+   "roe": 27.08,
+   "grossMargin": 42.8323293167,
+   "revGrowth": 32.4743880225,
+   "profitGrowth": 59.97,
+   "eps": 1.97,
+   "missing": [],
+   "scores": {
+    "value": 20.9,
+    "quality": 23.6,
+    "growth": 18.7,
+    "tech": 15
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 20.63,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.118,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.37,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 75.4,
+      "signal": 1,
+      "note": "K75 D72"
+     },
+     "RSI": {
+      "value": 58.6,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": 0,
+      "signal": 0,
+      "note": "超买区"
+     },
+     "UOS": {
+      "value": 61,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 21.29,
+      "signal": 1,
+      "note": "初级压力22.3 支撑21.08"
+     },
+     "XS": {
+      "value": 20.91,
+      "signal": 1,
+      "note": "薛斯小通道 19.65–22.16"
+     },
+     "VOL": {
+      "value": 1.1,
+      "signal": 0,
+      "note": "量比1.1"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.56,
+      "signal": null,
+      "note": "ATR占股价2.6%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 15,
+    "atrPct": 2.6,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.147,
+    "alphaAnnualPct": 24.89,
+    "volAnnualPct": 44.07,
+    "windowDays": 250,
+    "expectedReturnPct": 2.74
+   },
+   "debtRatio": 41.7909904779,
+   "totalScore": 78.2,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.84
+   },
+   "reasons": [
+    "PE-TTM 9.4，PB 2.78，估值分20.9/30",
+    "ROE 27.08%（2026年 三季报累计）",
+    "净利同比60%",
+    "技术偏多组：趋势、震荡、通道、量价"
+   ]
+  },
+  {
+   "code": "600428",
+   "name": "中远海特",
+   "market": 1,
+   "industry": "航运港口",
+   "price": 12.57,
+   "changePct": 4.49,
+   "amountYi": 7.08,
+   "turnoverPct": 2.07,
+   "peTtm": 11.24,
+   "pb": 1.9,
+   "marketCapYi": 345,
+   "roe": 14.85,
+   "grossMargin": 25.7787318386,
+   "revGrowth": 36.2691544568,
+   "profitGrowth": 96.91,
+   "eps": 0.954,
+   "missing": [],
+   "scores": {
+    "value": 23.6,
+    "quality": 20.1,
+    "growth": 19.4,
+    "tech": 15
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 11.68,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.055,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 1.215,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 80.8,
+      "signal": 1,
+      "note": "K81 D79"
+     },
+     "RSI": {
+      "value": 67.6,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -8.2,
+      "signal": 0,
+      "note": "超买区"
+     },
+     "UOS": {
+      "value": 56.9,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 12.42,
+      "signal": 1,
+      "note": "初级压力13.72 支撑12.13"
+     },
+     "XS": {
+      "value": 12,
+      "signal": 1,
+      "note": "薛斯小通道 11.28–12.72"
+     },
+     "VOL": {
+      "value": 2.16,
+      "signal": 1,
+      "note": "量比2.16"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.432,
+      "signal": null,
+      "note": "ATR占股价3.44%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 15,
+    "atrPct": 3.44,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.388,
+    "alphaAnnualPct": 70.7,
+    "volAnnualPct": 43.32,
+    "windowDays": 250,
+    "expectedReturnPct": 3.94
+   },
+   "debtRatio": 54.862946965,
+   "totalScore": 78.1,
+   "ddm": {
+    "applicable": false,
+    "reason": "CAPM期望收益过低，DDM分母不稳定，不适用",
+    "trailing12mDividend": 0.325
+   },
+   "reasons": [
+    "PE-TTM 11.2，PB 1.90，估值分23.6/30",
+    "ROE 14.85%（2026年 三季报累计）",
+    "净利同比96.9%",
+    "技术偏多组：趋势、震荡、通道、量价"
+   ]
+  },
+  {
+   "code": "000792",
+   "name": "盐湖股份",
+   "market": 0,
+   "industry": "农化制品",
+   "price": 23.99,
+   "changePct": -0.21,
+   "amountYi": 7.56,
+   "turnoverPct": 0.6,
+   "peTtm": 9.99,
+   "pb": 2.51,
+   "marketCapYi": 1269,
+   "roe": 18.96,
+   "grossMargin": 72.6396123701,
+   "revGrowth": 58.3719618732,
+   "profitGrowth": 90.09,
+   "eps": 1.6895,
+   "missing": [],
+   "scores": {
+    "value": 21.7,
+    "quality": 25,
+    "growth": 20,
+    "tech": 11.3
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 23.08,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.134,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.504,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 74.8,
+      "signal": -1,
+      "note": "K75 D79"
+     },
+     "RSI": {
+      "value": 60.8,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -27.2,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 46.1,
+      "signal": -1,
+      "note": "终极波动，50下方偏弱"
+     },
+     "MIKE": {
+      "value": 24.02,
+      "signal": -1,
+      "note": "初级压力25.62 支撑23.45"
+     },
+     "XS": {
+      "value": 23.59,
+      "signal": 1,
+      "note": "薛斯小通道 22.18–25.01"
+     },
+     "VOL": {
+      "value": 0.66,
+      "signal": 0,
+      "note": "量比0.66"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.602,
+      "signal": null,
+      "note": "ATR占股价2.51%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 0,
+     "通道": 0,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 11.3,
+    "atrPct": 2.51,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.068,
+    "alphaAnnualPct": 14.65,
+    "volAnnualPct": 42.43,
+    "windowDays": 250,
+    "expectedReturnPct": 7.34
+   },
+   "debtRatio": 13.4673029706,
+   "totalScore": 78,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0
+   },
+   "reasons": [
+    "PE-TTM 10.0，PB 2.51，估值分21.7/30",
+    "ROE 18.96%（2026年 三季报累计）",
+    "净利同比90.1%",
+    "技术偏多组：趋势、量价"
+   ]
+  },
+  {
+   "code": "600595",
+   "name": "中孚实业",
+   "market": 1,
+   "industry": "工业金属",
+   "price": 4.64,
+   "changePct": -0.64,
+   "amountYi": 1.53,
+   "turnoverPct": 0.82,
+   "peTtm": 5.51,
+   "pb": 0.96,
+   "marketCapYi": 186,
+   "roe": 16.04,
+   "grossMargin": 22.2671802271,
+   "revGrowth": 29.5216796576,
+   "profitGrowth": 147.95,
+   "eps": 0.73,
+   "missing": [],
+   "scores": {
+    "value": 28.6,
+    "quality": 19.5,
+    "growth": 18.3,
+    "tech": 11.3
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 4.62,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.046,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.306,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 70.3,
+      "signal": 1,
+      "note": "K70 D68"
+     },
+     "RSI": {
+      "value": 40.2,
+      "signal": -1,
+      "note": "50下方"
+     },
+     "WR": {
+      "value": -34.5,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 55.6,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 4.66,
+      "signal": -1,
+      "note": "初级压力4.87 支撑4.59"
+     },
+     "XS": {
+      "value": 4.65,
+      "signal": -1,
+      "note": "薛斯小通道 4.37–4.93"
+     },
+     "VOL": {
+      "value": 0.76,
+      "signal": 0,
+      "note": "量比0.76"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.134,
+      "signal": null,
+      "note": "ATR占股价2.89%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": -1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 11.3,
+    "atrPct": 2.89,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.161,
+    "alphaAnnualPct": -23.16,
+    "volAnnualPct": 49.97,
+    "windowDays": 250,
+    "expectedReturnPct": 7.81
+   },
+   "debtRatio": 33.1190151921,
+   "totalScore": 77.7,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.175
+   },
+   "reasons": [
+    "PE-TTM 5.5，PB 0.96，估值分28.6/30",
+    "ROE 16.04%（2026年 三季报累计）",
+    "净利同比148%",
+    "技术偏多组：趋势、震荡、量价"
+   ]
+  },
+  {
+   "code": "002648",
+   "name": "卫星化学",
+   "market": 0,
+   "industry": "化学制品",
+   "price": 26.1,
+   "changePct": 2.47,
+   "amountYi": 6.13,
+   "turnoverPct": 0.7,
+   "peTtm": 8.28,
+   "pb": 2.16,
+   "marketCapYi": 879,
+   "roe": 24.45,
+   "grossMargin": 27.9902418628,
+   "revGrowth": 33.4850567495,
+   "profitGrowth": 141.24,
+   "eps": 2.69,
+   "missing": [],
+   "scores": {
+    "value": 23.2,
+    "quality": 20.6,
+    "growth": 18.9,
+    "tech": 15
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 24.6,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.186,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.479,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 83.6,
+      "signal": 1,
+      "note": "K84 D81"
+     },
+     "RSI": {
+      "value": 67.5,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -3.8,
+      "signal": 0,
+      "note": "超买区"
+     },
+     "UOS": {
+      "value": 61,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 25.9,
+      "signal": 1,
+      "note": "初级压力28 支撑25.62"
+     },
+     "XS": {
+      "value": 25.24,
+      "signal": 1,
+      "note": "薛斯小通道 23.72–26.75"
+     },
+     "VOL": {
+      "value": 1.18,
+      "signal": 0,
+      "note": "量比1.18"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.674,
+      "signal": null,
+      "note": "ATR占股价2.58%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 15,
+    "atrPct": 2.58,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.373,
+    "alphaAnnualPct": 58.06,
+    "volAnnualPct": 43.94,
+    "windowDays": 250,
+    "expectedReturnPct": 3.86
+   },
+   "debtRatio": 50.1147142195,
+   "totalScore": 77.7,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.5
+   },
+   "reasons": [
+    "PE-TTM 8.3，PB 2.16，估值分23.2/30",
+    "ROE 24.45%（2026年 三季报累计）",
+    "净利同比141.2%",
+    "技术偏多组：趋势、震荡、通道、量价"
+   ]
+  },
+  {
+   "code": "605189",
+   "name": "富春染织",
+   "market": 1,
+   "industry": "纺织制造",
+   "price": 15.65,
+   "changePct": 3.64,
+   "amountYi": 3.06,
+   "turnoverPct": 8.05,
+   "peTtm": 9.18,
+   "pb": 1.35,
+   "marketCapYi": 37,
+   "roe": 16.24,
+   "grossMargin": 13.5907262878,
+   "revGrowth": 49.0134432648,
+   "profitGrowth": 1411.25,
+   "eps": 1.77,
+   "missing": [],
+   "scores": {
+    "value": 26.5,
+    "quality": 17.7,
+    "growth": 20,
+    "tech": 13.1
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 14.21,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.174,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 1.631,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 61.9,
+      "signal": 1,
+      "note": "K62 D54"
+     },
+     "RSI": {
+      "value": 61,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -27.8,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 53.4,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 15.78,
+      "signal": -1,
+      "note": "初级压力17.86 支撑15.17"
+     },
+     "XS": {
+      "value": 14.83,
+      "signal": 1,
+      "note": "薛斯小通道 13.94–15.72"
+     },
+     "VOL": {
+      "value": 2.75,
+      "signal": 1,
+      "note": "量比2.75"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.718,
+      "signal": null,
+      "note": "ATR占股价4.59%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 0,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 13.1,
+    "atrPct": 4.59,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.835,
+    "alphaAnnualPct": 24.57,
+    "volAnnualPct": 58.34,
+    "windowDays": 250,
+    "expectedReturnPct": 6.18
+   },
+   "debtRatio": 51.0496983254,
+   "totalScore": 77.3,
+   "ddm": {
+    "applicable": true,
+    "trailing12mDividend": 0.104,
+    "dividendYieldPct": 0.66,
+    "discountRatePct": 6.18,
+    "values": {
+     "g0": 1.68,
+     "g2": 2.54,
+     "g4": 4.96
+    },
+    "vsPricePct": -83.8
+   },
+   "reasons": [
+    "PE-TTM 9.2，PB 1.35，估值分26.5/30",
+    "ROE 16.24%（2026年 三季报累计）",
+    "净利同比1411.3%",
+    "技术偏多组：趋势、震荡、量价"
+   ]
+  },
+  {
+   "code": "002479",
+   "name": "富春环保",
+   "market": 0,
+   "industry": "电力",
+   "price": 5.19,
+   "changePct": 1.37,
+   "amountYi": 0.46,
+   "turnoverPct": 1.02,
+   "peTtm": 10.37,
+   "pb": 0.99,
+   "marketCapYi": 45,
+   "roe": 10.82,
+   "grossMargin": 16.9300599894,
+   "revGrowth": 43.2261830904,
+   "profitGrowth": 94.35,
+   "eps": 0.55,
+   "missing": [],
+   "scores": {
+    "value": 27.7,
+    "quality": 14.2,
+    "growth": 20,
+    "tech": 15
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 4.98,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.049,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.514,
+      "signal": -1,
+      "note": "加速线在均线下方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 81.8,
+      "signal": 1,
+      "note": "K82 D79"
+     },
+     "RSI": {
+      "value": 53.9,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -9.3,
+      "signal": 0,
+      "note": "超买区"
+     },
+     "UOS": {
+      "value": 58.2,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 5.18,
+      "signal": 1,
+      "note": "初级压力5.55 支撑5.12"
+     },
+     "XS": {
+      "value": 5.08,
+      "signal": 1,
+      "note": "薛斯小通道 4.78–5.39"
+     },
+     "VOL": {
+      "value": 0.93,
+      "signal": 0,
+      "note": "量比0.93"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.139,
+      "signal": null,
+      "note": "ATR占股价2.69%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 15,
+    "atrPct": 2.69,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.54,
+    "alphaAnnualPct": 16.96,
+    "volAnnualPct": 37.04,
+    "windowDays": 250,
+    "expectedReturnPct": 4.7
+   },
+   "debtRatio": 44.0819503337,
+   "totalScore": 76.9,
+   "ddm": {
+    "applicable": false,
+    "reason": "CAPM期望收益过低，DDM分母不稳定，不适用",
+    "trailing12mDividend": 0.15
+   },
+   "reasons": [
+    "PE-TTM 10.4，PB 0.99，估值分27.7/30",
+    "ROE 10.82%（2026年 三季报累计）",
+    "净利同比94.4%",
+    "技术偏多组：趋势、震荡、通道、量价"
+   ]
+  },
+  {
+   "code": "600026",
+   "name": "中远海能",
+   "market": 1,
+   "industry": "航运港口",
+   "price": 16.3,
+   "changePct": 0.31,
+   "amountYi": 5.05,
+   "turnoverPct": 0.81,
+   "peTtm": 10.24,
+   "pb": 1.81,
+   "marketCapYi": 892,
+   "roe": 14.7934,
+   "grossMargin": 40.7620438836,
+   "revGrowth": 47.0284174383,
+   "profitGrowth": 171.9,
+   "eps": 1.3514,
+   "missing": [],
+   "scores": {
+    "value": 24.3,
+    "quality": 23,
+    "growth": 20,
+    "tech": 9.4
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 16.64,
+      "signal": -1,
+      "note": "价<MA20，MA5<MA20"
+     },
+     "MACD": {
+      "value": -0.005,
+      "signal": -1,
+      "note": "DIF<DEA空头"
+     },
+     "JS": {
+      "value": -0.302,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 40.8,
+      "signal": 1,
+      "note": "K41 D40"
+     },
+     "RSI": {
+      "value": 44.7,
+      "signal": -1,
+      "note": "50下方"
+     },
+     "WR": {
+      "value": -56.6,
+      "signal": -1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 52.5,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 16.28,
+      "signal": 1,
+      "note": "初级压力17.45 支撑15.11"
+     },
+     "XS": {
+      "value": 16.2,
+      "signal": 1,
+      "note": "薛斯小通道 15.23–17.17"
+     },
+     "VOL": {
+      "value": 0.67,
+      "signal": 0,
+      "note": "量比0.67"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.73,
+      "signal": null,
+      "note": "ATR占股价4.48%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": -1,
+     "震荡": 0,
+     "通道": 1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 9.4,
+    "atrPct": 4.48,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.1,
+    "alphaAnnualPct": 70.28,
+    "volAnnualPct": 61.83,
+    "windowDays": 250,
+    "expectedReturnPct": 7.5
+   },
+   "debtRatio": 47.6650613258,
+   "totalScore": 76.7,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.66
+   },
+   "reasons": [
+    "PE-TTM 10.2，PB 1.81，估值分24.3/30",
+    "ROE 14.7934%（2026年 三季报累计）",
+    "净利同比171.9%",
+    "技术偏多组：通道、量价"
+   ]
+  },
+  {
+   "code": "002582",
+   "name": "好想你",
+   "market": 0,
+   "industry": "休闲食品",
+   "price": 9.74,
+   "changePct": 0.52,
+   "amountYi": 1.06,
+   "turnoverPct": 3.16,
+   "peTtm": 2.14,
+   "pb": 0.89,
+   "marketCapYi": 44,
+   "roe": 26.14,
+   "grossMargin": 32.854704617,
+   "revGrowth": -3.5252681708,
+   "profitGrowth": 24939.49,
+   "eps": 2.7072,
+   "missing": [],
+   "scores": {
+    "value": 28.9,
+    "quality": 21.6,
+    "growth": 12.7,
+    "tech": 13.1
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 9.59,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.014,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": -0.578,
+      "signal": -1,
+      "note": "加速线在均线下方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 56.5,
+      "signal": -1,
+      "note": "K56 D64"
+     },
+     "RSI": {
+      "value": 51.4,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -43,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 53.7,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 9.73,
+      "signal": 1,
+      "note": "初级压力10.22 支撑9.36"
+     },
+     "XS": {
+      "value": 9.76,
+      "signal": -1,
+      "note": "薛斯小通道 9.17–10.35"
+     },
+     "VOL": {
+      "value": 0.52,
+      "signal": 0,
+      "note": "量比0.52"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 0.313,
+      "signal": null,
+      "note": "ATR占股价3.21%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 0,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 13.1,
+    "atrPct": 3.21,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 0.697,
+    "alphaAnnualPct": 16.93,
+    "volAnnualPct": 48.8,
+    "windowDays": 250,
+    "expectedReturnPct": 5.49
+   },
+   "debtRatio": 33.7566392373,
+   "totalScore": 76.3,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.6
+   },
+   "reasons": [
+    "PE-TTM 2.1，PB 0.89，估值分28.9/30",
+    "ROE 26.14%（2026年 三季报累计）",
+    "净利同比24939.5%",
+    "技术偏多组：趋势、震荡、量价"
+   ]
+  },
+  {
+   "code": "002440",
+   "name": "闰土股份",
+   "market": 0,
+   "industry": "化学制品",
+   "price": 10.04,
+   "changePct": 0.9,
+   "amountYi": 1.3,
+   "turnoverPct": 1.38,
+   "peTtm": 8.07,
+   "pb": 1.05,
+   "marketCapYi": 113,
+   "roe": 9.24,
+   "grossMargin": 31.3866666202,
+   "revGrowth": 32.5604595691,
+   "profitGrowth": 323.76,
+   "eps": 0.85,
+   "missing": [],
+   "scores": {
+    "value": 27.9,
+    "quality": 15.5,
+    "growth": 18.8,
+    "tech": 15
+   },
+   "riskDeduction": 1,
+   "riskNotes": [
+    "Beta 1.334，波动高于大盘"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 9.65,
       "signal": 1,
       "note": "价>MA20，MA5>MA20"
      },
@@ -2159,9 +1768,9 @@
       "note": "DIF>DEA多头"
      },
      "JS": {
-      "value": 1.095,
-      "signal": 1,
-      "note": "加速线在均线上方"
+      "value": 0.511,
+      "signal": -1,
+      "note": "加速线在均线下方"
      },
      "GDX": {
       "value": null,
@@ -2169,39 +1778,39 @@
       "note": "未实现：鬼道线无可靠通行公式，v1不投票"
      },
      "KDJ": {
-      "value": 81.7,
-      "signal": 1,
-      "note": "K82 D70"
+      "value": 80.1,
+      "signal": -1,
+      "note": "K80 D81"
      },
      "RSI": {
-      "value": 51.6,
+      "value": 51.8,
       "signal": 1,
       "note": "50上方"
      },
      "WR": {
-      "value": -6.1,
+      "value": -17,
       "signal": 0,
       "note": "超买区"
      },
      "UOS": {
-      "value": 70.1,
-      "signal": 0,
+      "value": 56.7,
+      "signal": 1,
       "note": "终极波动，50上方偏强"
      },
      "MIKE": {
-      "value": 9.59,
+      "value": 10,
       "signal": 1,
-      "note": "初级压力10.36 支撑9.48"
+      "note": "初级压力10.83 支撑9.77"
      },
      "XS": {
-      "value": 9.43,
+      "value": 9.87,
       "signal": 1,
-      "note": "薛斯小通道 8.86–9.99"
+      "note": "薛斯小通道 9.28–10.47"
      },
      "VOL": {
-      "value": 0.94,
+      "value": 0.69,
       "signal": 0,
-      "note": "量比0.94"
+      "note": "量比0.69"
      },
      "OBV": {
       "value": null,
@@ -2209,9 +1818,9 @@
       "note": "OBV在20日均线上方"
      },
      "ATR": {
-      "value": 0.353,
+      "value": 0.337,
       "signal": null,
-      "note": "ATR占股价3.66%，止损参考约2×ATR"
+      "note": "ATR占股价3.35%，止损参考约2×ATR"
      }
     },
     "groupVotes": {
@@ -2221,80 +1830,215 @@
      "量价": 1,
      "波动": null
     },
-    "techScore": 15.0,
-    "atrPct": 3.66,
-    "klineDate": "2026-12-16"
+    "techScore": 15,
+    "atrPct": 3.35,
+    "klineDate": "2026-12-18"
    },
    "capm": {
-    "beta": 1.464,
-    "alphaAnnualPct": 20.66,
-    "volAnnualPct": 51.61,
+    "beta": 1.334,
+    "alphaAnnualPct": 63.89,
+    "volAnnualPct": 59.52,
     "windowDays": 250,
-    "expectedReturnPct": 9.32
+    "expectedReturnPct": 8.67
    },
-   "debtRatio": 34.8,
-   "totalScore": 73.5,
+   "debtRatio": 14.6592498826,
+   "totalScore": 76.2,
    "ddm": {
     "applicable": true,
     "trailing12mDividend": 0.2,
-    "dividendYieldPct": 2.07,
-    "discountRatePct": 9.32,
+    "dividendYieldPct": 1.99,
+    "discountRatePct": 8.67,
     "values": {
-     "g0": 2.15,
-     "g2": 2.79,
-     "g4": 3.91
+     "g0": 2.31,
+     "g2": 3.06,
+     "g4": 4.45
     },
-    "vsPricePct": -71.2
+    "vsPricePct": -69.5
    },
    "reasons": [
-    "PE 13.8，PB 1.45，估值分25.6/30",
-    "ROE 12.08%（2026年 三季报累计）",
-    "净利同比46.9%",
+    "PE-TTM 8.1，PB 1.05，估值分27.9/30",
+    "ROE 9.24%（2026年 三季报累计）",
+    "净利同比323.8%",
     "技术偏多组：趋势、震荡、通道、量价"
    ]
   },
   {
-   "code": "603588",
-   "name": "高能时代",
-   "market": 1,
-   "industry": "环境治理",
-   "price": 9.36,
-   "changePct": -0.952,
-   "amountYi": 0.78,
-   "turnoverPct": 0.54517,
-   "peTtm": 16.975,
-   "pb": 1.382,
-   "marketCapYi": 143,
-   "roe": 11.698,
-   "grossMargin": 18.2690097501,
-   "revGrowth": 49.9917039498,
-   "profitGrowth": 86.15,
-   "eps": 0.8,
+   "code": "002841",
+   "name": "视源股份",
+   "market": 0,
+   "industry": "消费电子",
+   "price": 43.1,
+   "changePct": -1.8,
+   "amountYi": 3.2,
+   "turnoverPct": 1.4,
+   "peTtm": 11.49,
+   "pb": 2.01,
+   "marketCapYi": 301,
+   "roe": 17.37,
+   "grossMargin": 24.1248336187,
+   "revGrowth": 39.6145373642,
+   "profitGrowth": 185.63,
+   "eps": 3.6,
    "missing": [],
    "scores": {
-    "value": 24.9,
-    "quality": 15.4,
-    "growth": 20.0,
-    "tech": 15.0
+    "value": 23.1,
+    "quality": 19.8,
+    "growth": 19.9,
+    "tech": 13.1
    },
-   "riskDeduction": 2.0,
+   "riskDeduction": 0,
    "riskNotes": [
-    "Beta 1.712，波动远高于大盘"
+    "暂无实测风险信号，仍需看公告与业绩预告"
    ],
    "tech": {
     "indicators": {
      "MA": {
-      "value": 9.31,
+      "value": 40.96,
       "signal": 1,
       "note": "价>MA20，MA5>MA20"
      },
      "MACD": {
-      "value": 0.15,
+      "value": 0.434,
       "signal": 1,
       "note": "DIF>DEA多头"
      },
      "JS": {
-      "value": 0.366,
+      "value": 0.602,
+      "signal": -1,
+      "note": "加速线在均线下方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 79.6,
+      "signal": -1,
+      "note": "K80 D81"
+     },
+     "RSI": {
+      "value": 57.4,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -29.1,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 50,
+      "signal": 1,
+      "note": "终极波动，50上方偏强"
+     },
+     "MIKE": {
+      "value": 43.48,
+      "signal": -1,
+      "note": "初级压力47.4 支撑42.42"
+     },
+     "XS": {
+      "value": 42.14,
+      "signal": 1,
+      "note": "薛斯小通道 39.61–44.67"
+     },
+     "VOL": {
+      "value": 1.39,
+      "signal": 0,
+      "note": "量比1.39"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 1.524,
+      "signal": null,
+      "note": "ATR占股价3.53%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 0,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 13.1,
+    "atrPct": 3.53,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.088,
+    "alphaAnnualPct": 34.39,
+    "volAnnualPct": 41.73,
+    "windowDays": 250,
+    "expectedReturnPct": 7.44
+   },
+   "debtRatio": 49.0045120177,
+   "totalScore": 75.9,
+   "ddm": {
+    "applicable": true,
+    "trailing12mDividend": 1.22,
+    "dividendYieldPct": 2.83,
+    "discountRatePct": 7.44,
+    "values": {
+     "g0": 16.4,
+     "g2": 22.87,
+     "g4": 36.88
+    },
+    "vsPricePct": -46.9
+   },
+   "reasons": [
+    "PE-TTM 11.5，PB 2.01，估值分23.1/30",
+    "ROE 17.37%（2026年 三季报累计）",
+    "净利同比185.6%",
+    "技术偏多组：趋势、震荡、量价"
+   ]
+  },
+  {
+   "code": "000567",
+   "name": "海德股份",
+   "market": 0,
+   "industry": "多元金融",
+   "price": 4.23,
+   "changePct": 4.96,
+   "amountYi": 1.78,
+   "turnoverPct": 2.17,
+   "peTtm": 14.4,
+   "pb": 1.39,
+   "marketCapYi": 83,
+   "roe": 6.23,
+   "grossMargin": 78.1820906515,
+   "revGrowth": 87.8102078465,
+   "profitGrowth": 110.79,
+   "eps": 0.1843,
+   "missing": [],
+   "scores": {
+    "value": 24.7,
+    "quality": 16.2,
+    "growth": 20,
+    "tech": 15
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 4.06,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.049,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.534,
       "signal": 1,
       "note": "加速线在均线上方"
      },
@@ -2304,39 +2048,39 @@
       "note": "未实现：鬼道线无可靠通行公式，v1不投票"
      },
      "KDJ": {
-      "value": 48.6,
+      "value": 58.4,
       "signal": 1,
-      "note": "K49 D48"
+      "note": "K58 D57"
      },
      "RSI": {
-      "value": 42.5,
-      "signal": -1,
-      "note": "50下方"
+      "value": 51.4,
+      "signal": 1,
+      "note": "50上方"
      },
      "WR": {
-      "value": -31.6,
+      "value": -21.1,
       "signal": 1,
       "note": "中性区"
      },
      "UOS": {
-      "value": 59.2,
+      "value": 52.9,
       "signal": 1,
       "note": "终极波动，50上方偏强"
      },
      "MIKE": {
-      "value": 9.43,
+      "value": 4.2,
       "signal": 1,
-      "note": "初级压力9.89 支撑8.91"
+      "note": "初级压力4.47 支撑4.09"
      },
      "XS": {
-      "value": 9.39,
+      "value": 4.13,
       "signal": 1,
-      "note": "薛斯小通道 8.82–9.95"
+      "note": "薛斯小通道 3.88–4.37"
      },
      "VOL": {
-      "value": 0.56,
-      "signal": 0,
-      "note": "量比0.56"
+      "value": 2.92,
+      "signal": 1,
+      "note": "量比2.92"
      },
      "OBV": {
       "value": null,
@@ -2344,9 +2088,9 @@
       "note": "OBV在20日均线上方"
      },
      "ATR": {
-      "value": 0.467,
+      "value": 0.142,
       "signal": null,
-      "note": "ATR占股价4.94%，止损参考约2×ATR"
+      "note": "ATR占股价3.36%，止损参考约2×ATR"
      }
     },
     "groupVotes": {
@@ -2356,75 +2100,75 @@
      "量价": 1,
      "波动": null
     },
-    "techScore": 15.0,
-    "atrPct": 4.94,
-    "klineDate": "2026-12-16"
+    "techScore": 15,
+    "atrPct": 3.36,
+    "klineDate": "2026-12-18"
    },
    "capm": {
-    "beta": 1.712,
-    "alphaAnnualPct": 68.91,
-    "volAnnualPct": 60.09,
+    "beta": 1.04,
+    "alphaAnnualPct": -16.77,
+    "volAnnualPct": 43.5,
     "windowDays": 250,
-    "expectedReturnPct": 10.56
+    "expectedReturnPct": 7.2
    },
-   "debtRatio": 61.2,
-   "totalScore": 73.3,
+   "debtRatio": 35.0453651874,
+   "totalScore": 75.9,
    "ddm": {
     "applicable": false,
     "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.24
+    "trailing12mDividend": 0
    },
    "reasons": [
-    "PE 17.0，PB 1.38，估值分24.9/30",
-    "ROE 11.698%（2026年 三季报累计）",
-    "净利同比86.2%",
+    "PE-TTM 14.4，PB 1.39，估值分24.7/30",
+    "ROE 6.23%（2026年 三季报累计）",
+    "净利同比110.8%",
     "技术偏多组：趋势、震荡、通道、量价"
    ]
   },
   {
-   "code": "301358",
-   "name": "湖南裕能",
+   "code": "002466",
+   "name": "天齐锂业",
    "market": 0,
-   "industry": "电池",
-   "price": 42.19,
-   "changePct": 0.572,
-   "amountYi": 2.08,
-   "turnoverPct": 0.58314,
-   "peTtm": 25.113,
-   "pb": 1.651,
-   "marketCapYi": 358,
-   "roe": 23.56,
-   "grossMargin": 12.5101908286,
-   "revGrowth": 147.6010789725,
-   "profitGrowth": 560.12,
-   "eps": 5.2,
+   "industry": "能源金属",
+   "price": 32.55,
+   "changePct": -1.09,
+   "amountYi": 7.74,
+   "turnoverPct": 1.59,
+   "peTtm": 9.48,
+   "pb": 1.13,
+   "marketCapYi": 558,
+   "roe": 12.02,
+   "grossMargin": 63.9977248388,
+   "revGrowth": 147.1094950754,
+   "profitGrowth": 3013.86,
+   "eps": 3.3,
    "missing": [],
    "scores": {
-    "value": 21.8,
-    "quality": 17.5,
-    "growth": 20.0,
-    "tech": 15.0
+    "value": 27.3,
+    "quality": 22,
+    "growth": 20,
+    "tech": 7.5
    },
-   "riskDeduction": 1.0,
+   "riskDeduction": 1,
    "riskNotes": [
-    "Beta 1.343，波动高于大盘"
+    "Beta 1.4，波动高于大盘"
    ],
    "tech": {
     "indicators": {
      "MA": {
-      "value": 41.21,
+      "value": 32.48,
       "signal": 1,
       "note": "价>MA20，MA5>MA20"
      },
      "MACD": {
-      "value": 0.379,
+      "value": 0.228,
       "signal": 1,
       "note": "DIF>DEA多头"
      },
      "JS": {
-      "value": 0.881,
-      "signal": 1,
-      "note": "加速线在均线上方"
+      "value": 0.249,
+      "signal": -1,
+      "note": "加速线在均线下方"
      },
      "GDX": {
       "value": null,
@@ -2432,34 +2176,162 @@
       "note": "未实现：鬼道线无可靠通行公式，v1不投票"
      },
      "KDJ": {
-      "value": 59.2,
+      "value": 48.2,
       "signal": 1,
-      "note": "K59 D52"
+      "note": "K48 D46"
      },
      "RSI": {
-      "value": 46.3,
+      "value": 44.7,
       "signal": -1,
       "note": "50下方"
      },
      "WR": {
-      "value": -28.1,
+      "value": -65,
+      "signal": -1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 44.6,
+      "signal": -1,
+      "note": "终极波动，50下方偏弱"
+     },
+     "MIKE": {
+      "value": 32.81,
+      "signal": -1,
+      "note": "初级压力34.16 支撑31.05"
+     },
+     "XS": {
+      "value": 32.72,
+      "signal": -1,
+      "note": "薛斯小通道 30.76–34.68"
+     },
+     "VOL": {
+      "value": 0.99,
+      "signal": 0,
+      "note": "量比0.99"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 1.177,
+      "signal": null,
+      "note": "ATR占股价3.62%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": -1,
+     "通道": -1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 7.5,
+    "atrPct": 3.62,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.4,
+    "alphaAnnualPct": -18.31,
+    "volAnnualPct": 48.24,
+    "windowDays": 250,
+    "expectedReturnPct": 9
+   },
+   "debtRatio": 28.7069908835,
+   "totalScore": 75.8,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0
+   },
+   "reasons": [
+    "PE-TTM 9.5，PB 1.13，估值分27.3/30",
+    "ROE 12.02%（2026年 三季报累计）",
+    "净利同比3013.9%",
+    "技术偏多组：趋势、量价"
+   ]
+  },
+  {
+   "code": "000703",
+   "name": "恒逸石化",
+   "market": 0,
+   "industry": "化学纤维",
+   "price": 11.25,
+   "changePct": -0.09,
+   "amountYi": 3.94,
+   "turnoverPct": 0.86,
+   "peTtm": 5.75,
+   "pb": 1.38,
+   "marketCapYi": 463,
+   "roe": 27.66,
+   "grossMargin": 12.883646954,
+   "revGrowth": 29.1115173916,
+   "profitGrowth": 3390.7,
+   "eps": 2.33,
+   "missing": [],
+   "scores": {
+    "value": 26.8,
+    "quality": 17.6,
+    "growth": 18.2,
+    "tech": 13.1
+   },
+   "riskDeduction": 0,
+   "riskNotes": [
+    "暂无实测风险信号，仍需看公告与业绩预告"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 11.17,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.126,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 0.018,
+      "signal": -1,
+      "note": "加速线在均线下方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 65.8,
+      "signal": 1,
+      "note": "K66 D66"
+     },
+     "RSI": {
+      "value": 43.4,
+      "signal": -1,
+      "note": "50下方"
+     },
+     "WR": {
+      "value": -28,
       "signal": 1,
       "note": "中性区"
      },
      "UOS": {
-      "value": 56.8,
-      "signal": 1,
-      "note": "终极波动，50上方偏强"
+      "value": 48.3,
+      "signal": -1,
+      "note": "终极波动，50下方偏弱"
      },
      "MIKE": {
-      "value": 41.84,
+      "value": 11.24,
       "signal": 1,
-      "note": "初级压力44.2 支撑39.99"
+      "note": "初级压力12.08 支撑10.9"
      },
      "XS": {
-      "value": 41.48,
+      "value": 11.22,
       "signal": 1,
-      "note": "薛斯小通道 39.0–43.97"
+      "note": "薛斯小通道 10.55–11.9"
      },
      "VOL": {
       "value": 0.89,
@@ -2472,85 +2344,85 @@
       "note": "OBV在20日均线上方"
      },
      "ATR": {
-      "value": 1.744,
+      "value": 0.428,
       "signal": null,
-      "note": "ATR占股价4.16%，止损参考约2×ATR"
+      "note": "ATR占股价3.8%，止损参考约2×ATR"
      }
     },
     "groupVotes": {
      "趋势": 1,
-     "震荡": 1,
+     "震荡": 0,
      "通道": 1,
      "量价": 1,
      "波动": null
     },
-    "techScore": 15.0,
-    "atrPct": 4.16,
-    "klineDate": "2026-12-16"
+    "techScore": 13.1,
+    "atrPct": 3.8,
+    "klineDate": "2026-12-18"
    },
    "capm": {
-    "beta": 1.343,
-    "alphaAnnualPct": -19.21,
-    "volAnnualPct": 53.7,
+    "beta": 0.558,
+    "alphaAnnualPct": 54.26,
+    "volAnnualPct": 59.64,
     "windowDays": 250,
-    "expectedReturnPct": 8.72
+    "expectedReturnPct": 4.79
    },
-   "debtRatio": 59.6,
-   "totalScore": 73.3,
+   "debtRatio": 65.6371413777,
+   "totalScore": 75.7,
    "ddm": {
     "applicable": false,
     "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
-    "trailing12mDividend": 0.356
+    "trailing12mDividend": 0.95
    },
    "reasons": [
-    "PE 25.1，PB 1.65，估值分21.8/30",
-    "ROE 23.56%（2026年 三季报累计）",
-    "净利同比560.1%",
-    "技术偏多组：趋势、震荡、通道、量价"
+    "PE-TTM 5.8，PB 1.38，估值分26.8/30",
+    "ROE 27.66%（2026年 三季报累计）",
+    "净利同比3390.7%",
+    "技术偏多组：趋势、通道、量价"
    ]
   },
   {
-   "code": "000612",
-   "name": "焦作万方",
+   "code": "000893",
+   "name": "亚钾国际",
    "market": 0,
-   "industry": "工业金属",
-   "price": 8.09,
-   "changePct": 0.124,
-   "amountYi": 0.39,
-   "turnoverPct": 0.40749,
-   "peTtm": 9.009,
-   "pb": 1.119,
-   "marketCapYi": 96,
-   "roe": 22.12,
-   "grossMargin": 36.2622646336,
-   "revGrowth": 19.2128250535,
-   "profitGrowth": 93.51,
-   "eps": 1.47,
+   "industry": "农化制品",
+   "price": 32.6,
+   "changePct": -0.12,
+   "amountYi": 1.84,
+   "turnoverPct": 0.69,
+   "peTtm": 14.04,
+   "pb": 2,
+   "marketCapYi": 301,
+   "roe": 12.9,
+   "grossMargin": 59.9212914864,
+   "revGrowth": 41.4600474518,
+   "profitGrowth": 34.71,
+   "eps": 2.0099,
    "missing": [],
    "scores": {
-    "value": 27.9,
-    "quality": 22.3,
-    "growth": 16.5,
-    "tech": 7.5
+    "value": 22.4,
+    "quality": 22.9,
+    "growth": 17.2,
+    "tech": 13.1
    },
-   "riskDeduction": 1.0,
+   "riskDeduction": 0,
    "riskNotes": [
-    "Beta 1.399，波动高于大盘"
+    "暂无实测风险信号，仍需看公告与业绩预告"
    ],
    "tech": {
     "indicators": {
      "MA": {
-      "value": 8.05,
-      "signal": -1,
-      "note": "价>MA20，MA5<MA20"
+      "value": 31.49,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
      },
      "MACD": {
-      "value": 0.073,
+      "value": 0.364,
       "signal": 1,
       "note": "DIF>DEA多头"
      },
      "JS": {
-      "value": 0.075,
+      "value": 0.123,
       "signal": -1,
       "note": "加速线在均线下方"
      },
@@ -2560,39 +2432,39 @@
       "note": "未实现：鬼道线无可靠通行公式，v1不投票"
      },
      "KDJ": {
-      "value": 65.6,
-      "signal": 1,
-      "note": "K66 D57"
+      "value": 69.2,
+      "signal": -1,
+      "note": "K69 D73"
      },
      "RSI": {
-      "value": 40.7,
-      "signal": -1,
-      "note": "50下方"
+      "value": 52.3,
+      "signal": 1,
+      "note": "50上方"
      },
      "WR": {
-      "value": -47.6,
+      "value": -33.9,
       "signal": 1,
       "note": "中性区"
      },
      "UOS": {
-      "value": 50.4,
+      "value": 51.6,
       "signal": 1,
       "note": "终极波动，50上方偏强"
      },
      "MIKE": {
-      "value": 8.09,
+      "value": 32.66,
       "signal": -1,
-      "note": "初级压力8.43 支撑7.87"
+      "note": "初级压力35.6 支撑31.26"
      },
      "XS": {
-      "value": 8.08,
-      "signal": -1,
-      "note": "薛斯小通道 7.59–8.56"
+      "value": 32.13,
+      "signal": 1,
+      "note": "薛斯小通道 30.21–34.06"
      },
      "VOL": {
-      "value": 0.27,
+      "value": 0.65,
       "signal": 0,
-      "note": "量比0.27"
+      "note": "量比0.65"
      },
      "OBV": {
       "value": null,
@@ -2600,112 +2472,198 @@
       "note": "OBV在20日均线上方"
      },
      "ATR": {
-      "value": 0.233,
+      "value": 1.255,
       "signal": null,
-      "note": "ATR占股价2.88%，止损参考约2×ATR"
+      "note": "ATR占股价3.85%，止损参考约2×ATR"
      }
     },
     "groupVotes": {
-     "趋势": -1,
+     "趋势": 1,
      "震荡": 1,
-     "通道": -1,
+     "通道": 0,
      "量价": 1,
      "波动": null
     },
-    "techScore": 7.5,
-    "atrPct": 2.88,
-    "klineDate": "2026-12-17"
+    "techScore": 13.1,
+    "atrPct": 3.85,
+    "klineDate": "2026-12-18"
    },
    "capm": {
-    "beta": 1.399,
-    "alphaAnnualPct": 7.7,
-    "volAnnualPct": 49.36,
+    "beta": 0.723,
+    "alphaAnnualPct": -16.77,
+    "volAnnualPct": 50.5,
     "windowDays": 250,
-    "expectedReturnPct": 8.99
+    "expectedReturnPct": 5.61
    },
-   "debtRatio": 10.3,
-   "totalScore": 73.2,
+   "debtRatio": 26.8892734388,
+   "totalScore": 75.6,
    "ddm": {
-    "applicable": true,
-    "trailing12mDividend": 0.325,
-    "dividendYieldPct": 4.02,
-    "discountRatePct": 8.99,
-    "values": {
-     "g0": 3.62,
-     "g2": 4.74,
-     "g4": 6.77
-    },
-    "vsPricePct": -41.4
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0.11
    },
    "reasons": [
-    "PE 9.0，PB 1.12，估值分27.9/30",
-    "ROE 22.12%（2026年 三季报累计）",
-    "净利同比93.5%",
-    "技术偏多组：震荡、量价"
+    "PE-TTM 14.0，PB 2.00，估值分22.4/30",
+    "ROE 12.9%（2026年 三季报累计）",
+    "净利同比34.7%",
+    "技术偏多组：趋势、震荡、量价"
+   ]
+  },
+  {
+   "code": "688192",
+   "name": "迪哲医药-U",
+   "market": 1,
+   "industry": "化学制药",
+   "price": 65.34,
+   "changePct": 1.24,
+   "amountYi": 3.33,
+   "turnoverPct": 1.1,
+   "peTtm": 8.8,
+   "pb": 6.1,
+   "marketCapYi": 304,
+   "roe": 115.44,
+   "grossMargin": 99.2215234002,
+   "revGrowth": 713.5007701381,
+   "profitGrowth": 727.4315443045,
+   "eps": 7.83,
+   "missing": [],
+   "scores": {
+    "value": 16.3,
+    "quality": 25,
+    "growth": 20,
+    "tech": 15
+   },
+   "riskDeduction": 1,
+   "riskNotes": [
+    "Beta 1.307，波动高于大盘"
+   ],
+   "tech": {
+    "indicators": {
+     "MA": {
+      "value": 62.29,
+      "signal": 1,
+      "note": "价>MA20，MA5>MA20"
+     },
+     "MACD": {
+      "value": 0.217,
+      "signal": 1,
+      "note": "DIF>DEA多头"
+     },
+     "JS": {
+      "value": 1.02,
+      "signal": 1,
+      "note": "加速线在均线上方"
+     },
+     "GDX": {
+      "value": null,
+      "signal": null,
+      "note": "未实现：鬼道线无可靠通行公式，v1不投票"
+     },
+     "KDJ": {
+      "value": 58,
+      "signal": 1,
+      "note": "K58 D46"
+     },
+     "RSI": {
+      "value": 59,
+      "signal": 1,
+      "note": "50上方"
+     },
+     "WR": {
+      "value": -35.4,
+      "signal": 1,
+      "note": "中性区"
+     },
+     "UOS": {
+      "value": 43.5,
+      "signal": -1,
+      "note": "终极波动，50下方偏弱"
+     },
+     "MIKE": {
+      "value": 65.32,
+      "signal": 1,
+      "note": "初级压力69.88 支撑64.13"
+     },
+     "XS": {
+      "value": 62.94,
+      "signal": 1,
+      "note": "薛斯小通道 59.17–66.72"
+     },
+     "VOL": {
+      "value": 1.19,
+      "signal": 0,
+      "note": "量比1.19"
+     },
+     "OBV": {
+      "value": null,
+      "signal": 1,
+      "note": "OBV在20日均线上方"
+     },
+     "ATR": {
+      "value": 2.985,
+      "signal": null,
+      "note": "ATR占股价4.57%，止损参考约2×ATR"
+     }
+    },
+    "groupVotes": {
+     "趋势": 1,
+     "震荡": 1,
+     "通道": 1,
+     "量价": 1,
+     "波动": null
+    },
+    "techScore": 15,
+    "atrPct": 4.57,
+    "klineDate": "2026-12-18"
+   },
+   "capm": {
+    "beta": 1.307,
+    "alphaAnnualPct": 42.02,
+    "volAnnualPct": 63.04,
+    "windowDays": 250,
+    "expectedReturnPct": 8.54
+   },
+   "debtRatio": 25.0976327962,
+   "totalScore": 75.3,
+   "ddm": {
+    "applicable": false,
+    "reason": "近3年分红不稳定或近12个月无分红，DDM不适用",
+    "trailing12mDividend": 0
+   },
+   "reasons": [
+    "PE-TTM 8.8，PB 6.10，估值分16.3/30",
+    "ROE 115.44%（2026年 三季报累计）",
+    "净利同比727.4%",
+    "技术偏多组：趋势、震荡、通道、量价"
    ]
   }
  ],
  "portfolio": {
-  "equalWeightBeta": 1.051,
-  "equalWeightVolAnnualPct": 28.48,
-  "corrWithHs300": 0.671,
+  "equalWeightBeta": 0.89,
+  "equalWeightVolAnnualPct": 27.85,
+  "corrWithHs300": 0.573,
   "windowDays": 250,
-  "industryCount": 15,
+  "industryCount": 14,
   "topIndustry": {
    "name": "工业金属",
    "count": 3,
-   "sharePct": 15.0
+   "sharePct": 15
   },
   "riskParityWeights": [
    {
     "code": "002532",
     "name": "天山铝业",
-    "weightPct": 4.8
-   },
-   {
-    "code": "600595",
-    "name": "中孚实业",
-    "weightPct": 5.0
-   },
-   {
-    "code": "000792",
-    "name": "盐湖股份",
-    "weightPct": 5.9
-   },
-   {
-    "code": "002497",
-    "name": "雅化集团",
-    "weightPct": 4.6
-   },
-   {
-    "code": "002648",
-    "name": "卫星化学",
-    "weightPct": 5.7
-   },
-   {
-    "code": "600989",
-    "name": "宝丰能源",
-    "weightPct": 5.7
+    "weightPct": 4.9
    },
    {
     "code": "000833",
     "name": "粤桂股份",
-    "weightPct": 4.4
+    "weightPct": 4.3
    },
    {
-    "code": "600499",
-    "name": "科达制造",
-    "weightPct": 5.0
-   },
-   {
-    "code": "600428",
-    "name": "中远海特",
-    "weightPct": 5.8
-   },
-   {
-    "code": "000893",
-    "name": "亚钾国际",
-    "weightPct": 5.0
+    "code": "000933",
+    "name": "神火股份",
+    "weightPct": 5.4
    },
    {
     "code": "002192",
@@ -2713,9 +2671,44 @@
     "weightPct": 3.9
    },
    {
-    "code": "002558",
-    "name": "巨人网络",
+    "code": "600989",
+    "name": "宝丰能源",
+    "weightPct": 5.6
+   },
+   {
+    "code": "600428",
+    "name": "中远海特",
+    "weightPct": 5.7
+   },
+   {
+    "code": "000792",
+    "name": "盐湖股份",
+    "weightPct": 5.8
+   },
+   {
+    "code": "600595",
+    "name": "中孚实业",
     "weightPct": 4.9
+   },
+   {
+    "code": "002648",
+    "name": "卫星化学",
+    "weightPct": 5.6
+   },
+   {
+    "code": "605189",
+    "name": "富春染织",
+    "weightPct": 4.2
+   },
+   {
+    "code": "002479",
+    "name": "富春环保",
+    "weightPct": 6.7
+   },
+   {
+    "code": "600026",
+    "name": "中远海能",
+    "weightPct": 4
    },
    {
     "code": "002582",
@@ -2723,39 +2716,39 @@
     "weightPct": 5.1
    },
    {
-    "code": "002517",
-    "name": "恺英网络",
-    "weightPct": 5.3
+    "code": "002440",
+    "name": "闰土股份",
+    "weightPct": 4.2
    },
    {
     "code": "002841",
     "name": "视源股份",
-    "weightPct": 6.0
+    "weightPct": 5.9
    },
    {
-    "code": "002083",
-    "name": "孚日股份",
-    "weightPct": 4.2
+    "code": "000567",
+    "name": "海德股份",
+    "weightPct": 5.7
    },
    {
-    "code": "002448",
-    "name": "中原内配",
+    "code": "002466",
+    "name": "天齐锂业",
+    "weightPct": 5.1
+   },
+   {
+    "code": "000703",
+    "name": "恒逸石化",
+    "weightPct": 4.1
+   },
+   {
+    "code": "000893",
+    "name": "亚钾国际",
     "weightPct": 4.9
    },
    {
-    "code": "603588",
-    "name": "高能时代",
-    "weightPct": 4.2
-   },
-   {
-    "code": "301358",
-    "name": "湖南裕能",
-    "weightPct": 4.7
-   },
-   {
-    "code": "000612",
-    "name": "焦作万方",
-    "weightPct": 5.1
+    "code": "688192",
+    "name": "迪哲医药-U",
+    "weightPct": 3.9
    }
   ],
   "note": "等权组合与逆波动权重仅为风险分散参考，未回测，非投资建议。"
