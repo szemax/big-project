@@ -238,3 +238,21 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .method-card{margin-top:20px}
 .method-card summary{font-size:16px;font-weight:600;cursor:pointer}
 .method-card .kv{margin-top:10px}
+
+/* 人性面 / 资金面 */
+.sc-block{border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.sc-row{display:flex;align-items:center;gap:10px}
+.sc-label{flex:none;width:34px;font-size:13.5px;font-weight:600;color:var(--muted-foreground)}
+.sc-track{position:relative;flex:1;height:10px;border-radius:999px;background:var(--muted)}
+.sc-temp{background:linear-gradient(90deg,#2563eb,#93c5fd 25%,#e4e4e7 50%,#fca5a5 75%,#dc2626)}
+.sc-temp-marker{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--primary);transform:translate(-50%,-50%);box-shadow:var(--shadow)}
+.sc-cap-fill{position:absolute;top:0;bottom:0;border-radius:999px}
+.sc-cap-fill.in{background:#dc2626}
+.sc-cap-fill.out{background:#16a34a}
+.sc-mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#a1a1aa}
+.sc-val{flex:none;min-width:92px;font-size:14px;font-weight:600}
+.sc-meta{margin:0 0 0 44px;font-size:13px;color:var(--muted-foreground)}
+.sc-brake{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--amber)}
+.sc-overview{margin-bottom:16px}
+.sc-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 28px;margin-top:12px}

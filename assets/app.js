@@ -183,8 +183,54 @@ function techSummary(items){
   const down = ok.filter(i => i.changePct < 0).length;
   const flat = ok.length - up - down;
   const ranked = [...ok].sort((a,b) => ((b.score??0)-(a.score??0)) || ((b.rsi??0)-(a.rsi??0)));
+  const temps = ok.filter(i => i.sentiment).map(i => i.sentiment.temp);
+  const caps = ok.filter(i => i.capital && i.capital.score != null).map(i => i.capital.score);
   return {c, bullN:c.buy+c.bull, bearN:c.bear+c.sell, up, down, flat,
+          avgTemp: temps.length ? Math.round(temps.reduce((a,b)=>a+b,0)/temps.length) : null,
+          avgCapital: caps.length ? Math.round(caps.reduce((a,b)=>a+b,0)/caps.length) : null,
           strongest:ranked[0], weakest:ranked[ranked.length-1]};
+}
+/* 人性面 / 资金面（专家视角：不信指标，信人性和资金） */
+function scRows(i){
+  const s = i.sentiment, c = i.capital;
+  if (!s && !c) return "";
+  const streakTxt = s && s.streak ? (s.streak > 0 ? `连涨${s.streak}天` : `连跌${-s.streak}天`) : "";
+  const capBar = c && c.score != null
+    ? `<span class="sc-track sc-cap"><span class="sc-cap-fill ${c.score>=0?"in":"out"}" style="${c.score>=0?`left:50%;width:${c.score/2}%`:`right:50%;width:${-c.score/2}%`}"></span><span class="sc-mid"></span></span>`
+    : `<span class="sc-track sc-empty"></span>`;
+  return `<div class="sc-block">
+    ${s ? `<div class="sc-row"><span class="sc-label">人性</span>
+      <span class="sc-track sc-temp"><span class="sc-temp-marker" style="left:${s.temp}%"></span></span>
+      <span class="sc-val num">${s.temp} ${esc(s.label)}</span></div>
+    <p class="sc-meta num">距一年高点 ${sign(s.drawdown250)}${streakTxt ? " · " + streakTxt : ""} · 20日 ${sign(s.ret20)}</p>` : ""}
+    ${c ? `<div class="sc-row"><span class="sc-label">资金</span>${capBar}
+      <span class="sc-val num">${c.score != null ? (c.score>0?"+":"") + c.score + " " : ""}${esc(c.label)}</span></div>
+    <p class="sc-meta num">${c.pattern ? esc(c.pattern) + " · 量能趋势 " + fmt(c.volTrend) + " · OBV" + esc(c.obv) : esc(c.note)}</p>` : ""}
+    ${s && s.brake ? `<p class="sc-brake">⚠ ${esc(s.brake)}</p>` : ""}
+  </div>`;
+}
+function scOverview(d){
+  const sc = d.sentimentCapital;
+  if (!sc || sc.avgTemp == null) return "";
+  const brakes = (sc.brakes || []).map(b =>
+    `<span class="badge amber">${esc(b.name)} · ${esc(b.brake)}</span>`).join("");
+  return `<div class="headline-card sc-overview">
+    <p class="decision-eyebrow">人性与资金 · 专家视角（A股宽基）</p>
+    <p class="headline">${esc(sc.verdict)}</p>
+    <div class="sc-overview-grid">
+      <div class="sc-row"><span class="sc-label">人性</span>
+        <span class="sc-track sc-temp"><span class="sc-temp-marker" style="left:${sc.avgTemp}%"></span></span>
+        <span class="sc-val num">${sc.avgTemp} ${esc(sc.tempLabel)}</span></div>
+      <div class="sc-row"><span class="sc-label">资金</span>
+        <span class="sc-track sc-cap">${sc.avgCapital != null ? `<span class="sc-cap-fill ${sc.avgCapital>=0?"in":"out"}" style="${sc.avgCapital>=0?`left:50%;width:${sc.avgCapital/2}%`:`right:50%;width:${-sc.avgCapital/2}%`}"></span>` : ""}<span class="sc-mid"></span></span>
+        <span class="sc-val num">${sc.avgCapital != null ? (sc.avgCapital>0?"+":"") + sc.avgCapital : "—"}</span></div>
+    </div>
+    ${brakes ? `<div class="row" style="margin-top:10px">${brakes}</div>` : `<p class="muted small" style="margin-top:10px">今日无口诀刹车触发。</p>`}
+    ${sc.coverage && !sc.coverage.startsWith(sc.coverage.split("/")[1]) ? `<p class="muted small">人性/资金覆盖 ${esc(sc.coverage)} 个品种，其余数据源暂时取不到，下次更新补齐。</p>` : ""}
+    <details class="tech-details"><summary>口径：人性和资金怎么算</summary>
+      <p class="muted small">人性温度 0-100 = 一年位置45% + 20日动量35% + 量能热度20%（无量品种位置55%+动量45%），分冰点/恐惧/平静/贪婪/狂热，越热越危险、越冷越有机会。资金分 -100..100 = 当日量价配合 + 5/20日量能趋势 + 20日OBV累积，放量涨是进场、放量跌是出逃；这是量价推断，不是主力净流入数据。刹车标签来自炒股八句口诀量化。阈值未回测，仅供参考，不构成投资建议。</p>
+    </details>
+  </div>`;
 }
 function techCard(i, tradeDate){
   if (!i.signal) return `
@@ -205,6 +251,7 @@ function techCard(i, tradeDate){
           ${i.unit && i.unit !== "点" ? `<span class="muted small">${esc(i.unit)}</span>` : ""}
           <span class="num chg ${i.changePct>0?"up":i.changePct<0?"down":"muted"}">${i.changePct>0?"▲":i.changePct<0?"▼":"—"} ${sign(i.changePct)}</span></div>
         <p class="muted tech-reason">${esc(i.reason)}</p>
+        ${scRows(i)}
         ${sparkline(i.spark)}
         <details class="tech-details">
           <summary>指标细节</summary>
@@ -214,7 +261,10 @@ function techCard(i, tradeDate){
             <span>MACD ${esc(i.macdState)} · ${esc(i.macdHistTrend)}</span>
             <span>DIF ${fmt(i.macdDif)} / DEA ${fmt(i.macdDea)}</span>
             <span>K ${fmt(i.kdjK)} · D ${fmt(i.kdjD)} · J ${fmt(i.kdjJ)} ${esc(i.kdjState)}</span>
+            ${i.sentiment ? `<span>一年位置 ${fmt(i.sentiment.pos250,0)}% · 5日 ${sign(i.sentiment.ret5)} · 振幅比 ${fmt(i.sentiment.ampRatio)}</span>` : ""}
           </div>
+          ${i.sentiment ? `<p class="muted small">人性：${esc(i.sentiment.note)}</p>` : ""}
+          ${i.capital ? `<p class="muted small">资金：${esc(i.capital.note)}</p>` : ""}
         </details>
       </article>`;
 }
@@ -245,13 +295,14 @@ async function renderTech(){
       ${others ? `<p class="decision-sub decision-groups">${esc(others)}</p>` : ""}
       <div class="dist">${seg(s.bullN,"#dc2626")}${seg(s.c.neutral,"#d4d4d8")}${seg(s.bearN,"#16a34a")}</div>
     </div>
+    ${scOverview(d)}
     ${grouped.map(g => { const gs = techSummary(g.items); return `
     <section class="module-group tech-group" aria-label="${g.label}">
       <div class="group-head"><h2>${g.label}</h2><p class="group-desc">${g.desc}</p>
-        <p class="tech-group-summary">${gs.up}涨${gs.down}跌${gs.flat?gs.flat+"平":""} · 偏多 ${gs.bullN} / 中性 ${gs.c.neutral} / 偏空 ${gs.bearN}${gs.strongest ? ` · 最强 ${esc(gs.strongest.name)}（${esc(gs.strongest.signal)}）` : ""}</p></div>
+        <p class="tech-group-summary">${gs.up}涨${gs.down}跌${gs.flat?gs.flat+"平":""} · 偏多 ${gs.bullN} / 中性 ${gs.c.neutral} / 偏空 ${gs.bearN}${gs.avgTemp != null ? ` · 人性温度 ${gs.avgTemp}` : ""}${gs.avgCapital != null ? ` · 资金 ${gs.avgCapital>0?"+":""}${gs.avgCapital}` : ""}${gs.strongest ? ` · 最强 ${esc(gs.strongest.name)}（${esc(gs.strongest.signal)}）` : ""}</p></div>
       <div class="grid grid-2">${g.items.map(i => techCard(i, d.tradeDate)).join("")}</div>
     </section>`; }).join("")}
-    <p class="muted small" style="margin-top:16px">口径：量比（对5日均量，无成交量品种显示 —）/ MACD(12,26,9) / KDJ(9,3,3) / RSI(14)。海外品种为当地最近一个交易日收盘。更新机制：Muse 版每个交易日 15:30 自动更新；仓库版可用 scripts/tech_analysis.py 重新生成 data/tech.json。技术指标是概率工具，信号仅供参考，不构成投资建议。</p>`;
+    <p class="muted small" style="margin-top:16px">口径：量比（对5日均量，无成交量品种显示 —）/ MACD(12,26,9) / KDJ(9,3,3) / RSI(14)。海外品种为当地最近一个交易日收盘。更新机制：Muse 版每个交易日 15:30 自动更新；仓库版可用 scripts/tech_analysis.py 重新生成 data/tech.json。技术指标是概率工具；人性温度与资金分是量价推断、阈值未回测。信号仅供参考，不构成投资建议。</p>`;
 }
 
 /* ---------- 市场热点 ---------- */
