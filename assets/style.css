@@ -12,7 +12,8 @@ body{margin:0;background:var(--background);color:var(--foreground);
   font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* 流式布局：占满页面宽度，不定宽居中，左右只留响应式小边距 */
+.wrap{width:100%;margin:0;padding-left:clamp(16px,2.5vw,40px);padding-right:clamp(16px,2.5vw,40px)}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(250,250,250,.85);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .topbar-inner{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
@@ -182,6 +183,7 @@ h2{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:28px 0 12px}
 .cal-cell-theme{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .cal-detail{gap:10px}
 .cal-month-num{font-size:22px;font-weight:700;letter-spacing:-.02em}
+@media (min-width:1500px){.cal-grid{grid-template-columns:repeat(6,1fr)}}
 @media (max-width:900px){.cal-grid{grid-template-columns:repeat(3,1fr)}}
 .footer{border-top:1px solid var(--border);padding:20px;color:var(--muted-foreground);font-size:13.5px}
 .footer p{margin:4px 0}

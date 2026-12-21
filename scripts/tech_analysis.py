@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""技术分析数据生成脚本（18 个品种，按相关性分组）。
+"""技术分析数据生成脚本（21 个品种，按相关性分组）。
 
 分组：
   A股宽基（9）：上证指数、深证成指、创业板指、科创50、沪深300、上证50、
@@ -7,9 +7,11 @@
   红利策略（2）：中证红利、红利低波
   全球股市（4）：标普500、纳斯达克100、日经225、韩国KOSPI
   贵金属（3）：AU9999（上金所）、XAU（伦敦金）、XAG（伦敦银）
+  关注标的（3）：大唐电信（600198）、广电运通（002152）、东方电子（000682）
 
 数据源（均已实测）：
-  新浪日线：原 7 个宽基 + 上证50（sh000016）。
+  新浪日线：原 7 个宽基 + 上证50（sh000016）+ 关注标的 3 只个股
+    （sh600198、sz002152、sz000682，未复权价，量比照常）。
     注意中证红利 sh000922 新浪数据停在 2019 年，不能用。
   东方财富日线：中证2000（2.932000）、中证红利（1.000922）、
     红利低波（2.H30269；930955 是红利低波100，非同一指数）、标普500（100.SPX）、
@@ -44,6 +46,7 @@ GROUPS = [
     ("dividend", "红利策略", "高股息与低波动，偏防御"),
     ("global", "全球股市", "美股、日股、韩股的风险偏好"),
     ("metals", "贵金属", "避险与通胀预期"),
+    ("watchlist", "关注标的", "自选个股，单独盯信号"),
 ]
 GROUP_LABEL = {gid: label for gid, label, _ in GROUPS}
 
@@ -67,6 +70,9 @@ INSTRUMENTS = [
     ("AU9999", "AU9999", "metals", "eastmoney", "118.AU9999", "元/克"),
     ("XAU 伦敦金", "XAU", "metals", "eastmoney", "122.XAU", "美元/盎司"),
     ("XAG 伦敦银", "XAG", "metals", "eastmoney", "122.XAG", "美元/盎司"),
+    ("大唐电信", "600198", "watchlist", "sina", "sh600198", "元"),
+    ("广电运通", "002152", "watchlist", "sina", "sz002152", "元"),
+    ("东方电子", "000682", "watchlist", "sina", "sz000682", "元"),
 ]
 
 SINA_URL = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
@@ -227,8 +233,8 @@ def analyze(inst, rows):
     parts.append("RSI站上50" if r >= 50 else "RSI在50下方")
     reason = "，".join(parts) + "。"
 
-    # 成交量亿手仅 A股指数有意义：新浪 volume 为股，东财为手
-    if group in ("a-share", "dividend"):
+    # 成交量亿手仅 A股品种有意义：新浪 volume 为股，东财为手
+    if group in ("a-share", "dividend", "watchlist"):
         vol_yi_shou = round(vol_today / 1e10, 2) if source == "sina" \
             else round(vol_today / 1e8, 2)
     else:

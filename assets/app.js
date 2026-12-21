@@ -162,12 +162,13 @@ function sparkline(points){
     <polygon points="0,${h} ${pts} ${w},${h}" fill="${col}" opacity="0.05"/>
     <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.4" opacity="0.75"/></svg>`;
 }
-/* 技术分析分组：A股宽基 / 红利策略 / 全球股市 / 贵金属（旧数据无 group 时全部归 A股宽基） */
+/* 技术分析分组：A股宽基 / 红利策略 / 全球股市 / 贵金属 / 关注标的（旧数据无 group 时全部归 A股宽基） */
 const TECH_GROUPS = [
   {id:"a-share", label:"A股宽基", desc:"大盘方向与风格：大盘 / 成长 / 中小盘"},
   {id:"dividend", label:"红利策略", desc:"高股息与低波动，偏防御"},
   {id:"global", label:"全球股市", desc:"美股、日股、韩股的风险偏好"},
   {id:"metals", label:"贵金属", desc:"避险与通胀预期"},
+  {id:"watchlist", label:"关注标的", desc:"自选个股，单独盯信号"},
 ];
 function techCounts(items){
   const c = {buy:0,bull:0,neutral:0,bear:0,sell:0};
