@@ -80,7 +80,7 @@ $("#nav").innerHTML = `<a class="nav-item" href="#home" data-id="home">首页</a
       (g.chain && i ? `<span class="nav-arrow" aria-hidden="true">→</span>` : "") +
       `<a href="#${m.id}" data-id="${m.id}" role="menuitem">${m.label}</a>`).join("")}</span>
   </span>`;
-}).join("");
+}).join("") + `<a class="nav-item" href="capability.html">能力分层图</a>`;
 $("#nav").addEventListener("click", e => {
   const btn = e.target.closest(".nav-group-btn");
   if (btn) {
@@ -137,6 +137,13 @@ async function renderHome(){
           <p class="status">${esc(s)}</p><p class="muted">${esc(d)}</p></a>`; }).join("")}
       </div>
     </section>`).join("")}
+    <section class="module-group" aria-label="学习成长">
+      <div class="group-head"><h2>学习成长</h2><p class="group-desc">从整体看自己：完整体系分层，查漏补缺。</p></div>
+      <div class="grid"><a class="card module-card" href="capability.html">
+        <h3>能力分层图</h3>
+        <p class="status">13 层 · 105 个能力块 · 374 个概念小题</p>
+        <p class="muted">绿色填充是熟练度，答对小题算掌握；进度存浏览器本地</p></a></div>
+    </section>
     <div class="card new-module-card"><h3 class="muted">＋ 新模块</h3><p class="muted">以后新任务按类别加进上面的分组。</p></div>`;
   $("#snapshotNote").textContent = "快照 2026-12-16";
 }
